@@ -27,7 +27,6 @@ const ME={
   ],
   skills:[["Languages",["C++","C#","Go","Python","Rust","TypeScript","Lua"]],["Systems and debugging",["Win32 APIs","IPC","Kernel integration","Multithreading","WinDbg","ETW","Profiling"]],["Data and cloud",["PostgreSQL","SQLite","MySQL","LMDB","Azure","AWS","Google Cloud","Docker","Kubernetes"]],["Practice",["TDD","CI and build automation","Agile","Mentoring","Claude Code","Codex"]]],
   edu:[["BSc Computer Science, First Class Honours","Brunel University London · 2014 – 2018"],["Specialisms","Network computing, cybersecurity and artificial intelligence"]],
-  awards:[["Game jams","Four GMTK Game Jam entries, 2023 to 2026, made with NeonNewt"],["Teaching","Made Down the Rabbit Hole with my niece for Brackeys Game Jam 2026.1, to teach her game development"],["Game engines","AxEng, my own engine in C++ and Lua on WebGPU"]],
   pitch:"Interested in systems, backend or security work? I’d be glad to hear from you.",
   mail:[97,[4,4,3,31,18,240,227,243,235,210,206,221,245,208,170,188,180,246,188,137,195,129,144]], // obfuscated so the address never appears in the page source
   links:[["GitHub","https://github.com/blam23"],["LinkedIn","https://www.linkedin.com/in/elliotjamesharris"],["itch.io","https://blambear.itch.io"],["elliotharris.co.uk","https://elliotharris.co.uk/"]]
@@ -94,7 +93,7 @@ $("xp").innerHTML=ME.xp.map(x=>`<li><div class="when">${esc(x.from)}<small>${esc
   <ul>${x.b.map(b=>`<li>${esc(b)}</li>`).join("")}</ul></li>`).join("");
 $("sk").innerHTML=ME.skills.map(([h,l])=>`<div class="sk"><h3>${esc(h)}</h3><ul>${l.map(s=>`<li>${esc(s)}</li>`).join("")}</ul></div>`).join("");
 const pairs=a=>a.map(([b,s])=>`<li><b>${esc(b)}</b><span>${esc(s)}</span></li>`).join("");
-$("ed").innerHTML=pairs(ME.edu);$("aw").innerHTML=pairs(ME.awards);
+$("ed").innerHTML=pairs(ME.edu);
 
 /* contact */
 $("pitch").textContent=ME.pitch;
