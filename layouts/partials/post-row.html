@@ -1,0 +1,10 @@
+<li>
+  <div class="when">{{ .Date.Format "2006" }}<small>{{ .Date.Format "2 Jan" }} · {{ .ReadingTime }} min read</small></div>
+  <div>
+    <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+    <p>{{ with .Description }}{{ . }}{{ else }}{{ .Summary | plainify | htmlUnescape | truncate 190 }}{{ end }}</p>
+    {{ with .Params.tags }}<ul class="ptags">{{ range . }}<li><a href="{{ (printf "/tags/%s/" (. | urlize)) | relURL }}">{{ . }}</a></li>{{ end }}</ul>{{ end }}
+  </div>
+  {{ $img := .Resources.GetMatch "{cover,title,poster}.*" }}{{ if not $img }}{{ $img = index (.Resources.ByType "image") 0 }}{{ end }}
+  {{ with $img }}{{ if ne .MediaType.SubType "gif" }}{{ $t := .Fill "600x480 Center" }}<a class="thumb" href="{{ $.RelPermalink }}" tabindex="-1" aria-hidden="true"><img src="{{ $t.RelPermalink }}" alt="" loading="lazy" width="600" height="480"></a>{{ end }}{{ end }}
+</li>

@@ -1,6 +1,7 @@
 +++
 title = 'Gamejam - GMTK 2023'
 date = 2023-07-08T15:50:41Z
+description = 'Cookie Factory, our GMTK 2023 entry for the theme Roles Reversed: an idle game where you’re the one doing all the work.'
 tags = ['gamedev', 'unity', 'game-jam']
 series = ['gamejam']
 +++

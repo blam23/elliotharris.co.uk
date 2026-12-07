@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en-gb">
+<head>
+{{ partial "head.html" . }}
+</head>
+<body>
+{{ partial "nav.html" . }}
+<header class="band" id="top"><div class="wrap hero">
+  <h1 class="name" id="name">Elliot Harris</h1>
+  <div class="facts">
+    <p class="role" id="role">Software engineer: systems, backend and security</p>
+    <p class="bio" id="bio"></p>
+    <dl class="meta" id="meta"></dl>
+    <div class="ctas"><a class="btn solid" href="#work">See my work</a><a class="btn" href="#contact">Get in touch</a></div>
+  </div>
+  <div class="poster" id="poster" aria-label="Generated risograph-style poster artwork" role="img">
+    <svg id="posterSvg"></svg>
+    <button class="btn reprint" id="reprint" type="button">↻ Reprint</button>
+  </div>
+</div></header>
+
+<section class="band alt" id="work"><div class="wrap">
+  <div class="head"><h2>Work</h2></div>
+  <ol class="xp" id="xp"></ol>
+</div></section>
+
+<section class="band" id="projects"><div class="wrap">
+  <div class="head"><h2>Projects</h2><div class="chips" id="chips" role="group" aria-label="Filter projects"></div></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="band" id="skills"><div class="wrap cols">
+  <div><h2>Skills</h2><div id="sk"></div></div>
+  <div><h2>Education</h2><ul class="ed" id="ed"></ul></div>
+  <div><h2>Outside work</h2><ul class="ed" id="aw"></ul></div>
+</div></section>
+
+<section class="band home-blog" id="blog"><div class="wrap">
+  <div class="head"><h2>From the blog</h2></div>
+  <ol class="posts">{{ range first 3 (where .Site.RegularPages "Section" "posts") }}{{ partial "post-row.html" . }}{{ end }}</ol>
+  <p class="more"><a class="btn" href="{{ "/posts/" | relURL }}">All posts →</a></p>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+  <div><h2>Get in touch</h2><p id="pitch"></p></div>
+  <div>
+    <div class="mail"><button class="btn solid" id="mailto" type="button">Email me</button><button class="btn" id="copy" type="button">Copy email</button></div>
+    <ul class="links" id="links"></ul>
+  </div>
+</div></section>
+
+{{ partial "footer.html" . }}
+<script src="{{ "js/home.js" | relURL }}"></script>
+</body>
+</html>
