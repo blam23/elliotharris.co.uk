@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><title>AxEng logo</title>
-<g fill="none" stroke="#ff6c2f" stroke-width="30" stroke-linejoin="round" stroke-linecap="round">
-<path d="M256 96 395 176V336L256 416 117 336V176Z"/>
-<path d="M256 256 117 176M256 256 395 176M256 256V416"/></g>
-<path d="M256 96 395 176 256 256 117 176Z" fill="#ff6c2f"/>
-<defs><mask id="m"><rect width="512" height="512" fill="#fff"/><circle cx="432" cy="82" r="44" fill="#000"/></mask></defs>
-<circle cx="404" cy="104" r="62" fill="#17161d" mask="url(#m)"/>
-<circle cx="404" cy="104" r="48" fill="#3a9fe8" mask="url(#m)"/></svg>

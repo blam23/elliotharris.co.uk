@@ -1,11 +1,2 @@
-{{ $blog := or (eq .Section "posts") (eq .Kind "taxonomy") (eq .Kind "term") }}
-<nav><div class="wrap">
-  <a class="mark" href="{{ "/" | relURL }}"><span class="dot"><i></i><i></i></span><span>{{ .Site.Title }}</span></a>
-  <ul>
-    <li><a href="{{ "/#projects" | relURL }}">Projects</a></li>
-    <li><a href="{{ "/#experience" | relURL }}">Experience</a></li>
-    <li><a href="{{ "/#skills" | relURL }}">Skills</a></li>
-    <li><a href="{{ "/posts/" | relURL }}"{{ if $blog }} aria-current="page"{{ end }}>Blog</a></li>
-    <li><a href="{{ "/#contact" | relURL }}">Contact</a></li>
-  </ul>
-</div></nav>
+{{ $blog := or (eq .Section "posts") (eq .Kind "taxonomy") (eq .Kind "term") }}{{ $p := cond .IsHome "" "/" }}
+<header class="gl bar"><a class="home" href="{{ "/" | relURL }}"><b>{{ .Site.Title }}</b></a><nav aria-label="Main"><i class="blob" aria-hidden="true"></i><a href="{{ $p }}#g-projects">Projects</a><a href="{{ $p }}#g-experience">Experience</a><a href="{{ $p }}#g-skills">Skills</a>{{ if .IsHome }}<a href="#g-writing">Blog</a>{{ else }}<a href="{{ "/posts/" | relURL }}"{{ if $blog }} aria-current="page"{{ end }}>Blog</a>{{ end }}<a href="{{ $p }}#g-contact">Contact</a></nav></header>

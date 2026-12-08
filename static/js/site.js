@@ -1,0 +1,174 @@
+/* Elliot Harris: homepage content and the liquid-glass effects shared by every page. */
+{
+const ME={
+  name:"Elliot Harris",
+  role:"Software engineer: systems, backend and security",
+  bio:"I build software close to the metal: low-level Windows security components, cross-platform endpoint agents and high-throughput backend services, tested rigorously. I’ve worked at McAfee, SenseOn and Provide Technologies, and lately I’m building DoubleAgent, an open-source scanner that protects AI coding agents.",
+  place:"Aylesbury, Buckinghamshire",
+  mail:[60,[89,47,38,56,55,43,14,12,6,9,235,250,208,251,247,211,201,157,217,174,230,186,189]], // obfuscated so the address never appears in the page source
+  links:[["GitHub","https://github.com/blam23"],["LinkedIn","https://www.linkedin.com/in/elliotjamesharris"],["itch.io","https://blambear.itch.io"]],
+  projects:[
+    {t:"DoubleAgent",k:"Security",y:"2026",logo:"/img/doubleagent-jade.svg",bg:"#10241c",feat:true,d:"A security scanner that finds AI agent instruction files (AGENTS.md, CLAUDE.md, .cursorrules, skills, hooks) and flags planted or tampered ones that could hijack coding agents.",pts:["Scores each file 0–100 from content rules, provenance and shadowing","Detects prompt injection, hidden text and credential exfiltration, mapped to MITRE ATLAS","CLI with SARIF output for CI, a VS Code extension, and reversible quarantine"],s:"Rust",l:[["Source","https://github.com/blam23/DoubleAgent"]]},
+    {t:"AxEng",k:"Engine",y:"2026",img:"/img/axeng-shot.webp",alt:"AxEng: a top-down factory-building game running on the engine, with machines lit up at night",d:"A game engine in C++ with Lua scripting, rendering through Dawn (WebGPU).",s:"C++ · Lua · WebGPU",l:[["Source","https://github.com/blam23/AxEng"]]},
+    {t:"Broadside",k:"Game jam",y:"2026",img:"/img/broadside-shot.webp",alt:"Broadside: two pirate ships counting down to a battle, their holds full of items",d:"Pirate-ship auto-battler where you fight other players’ uploaded builds. GMTK Game Jam 2026.",s:"Godot",l:[["Play","https://blambear.itch.io/broadside-gmtk-2026"]]},
+    {t:"Down the Rabbit Hole",k:"Game jam",y:"2026",img:"/img/rabbit-hole.webp",d:"Short minigames made with my niece to teach her game development. Brackeys Game Jam 2026.1.",s:"Godot",l:[["Play","https://blambear.itch.io/down-the-rabbit-hole"]]},
+    {t:"QuickVolumeBar",k:"Tool",y:"2026",logo:"/img/quickvolumebar.svg",bg:"#ff48b0",d:"Quickly change volume for Windows overall, or per application.",s:"C# · Windows",l:[["Source","https://github.com/blam23/QuickVolumeBar"]]},
+    {t:"In The Loop (About Aliens)",k:"Game jam",y:"2025",img:"/img/in-the-loop-shot.webp",alt:"In The Loop: the player trading bullets with a government agent in a facility room",d:"Hand-drawn roguelike bullet hell. An alien keeps you in a time loop until you free it. GMTK Game Jam 2025.",s:"Godot",l:[["Play","https://blambear.itch.io/gmtk-2025"]]},
+    {t:"Murmurs of Awakening",k:"Game jam",y:"2024",img:"/img/murmurs.webp",d:"Space roguelike: salvage enemy ship parts and bolt them onto your own. GMTK Game Jam 2024.",s:"Godot",l:[["Play","https://blambear.itch.io/murmurs-of-awakening"],["Write-up","https://elliotharris.co.uk/posts/gmtk-game-jam-2024/"]]},
+    {t:"Cookie Factory",k:"Game jam",y:"2023",img:"/img/cookie-factory.webp",d:"A rhythm clicker that reverses the idle game: you do all the work. GMTK Game Jam 2023.",s:"Unity · C#",l:[["Download","https://blambear.itch.io/cookie-factory"],["Write-up","https://elliotharris.co.uk/posts/gmtk-game-jam-2023/"]]},
+    {t:"Janus",k:"Tool",y:"2018",logo:"/img/janus.svg",bg:"#0068a8",d:"A simple one-way directory synchronisation tool.",s:"C#",l:[["Source","https://github.com/blam23/Janus"]]}
+  ],
+  xp:[
+    {y:"2023 – now",t:"AI training contractor",c:"DataAnnotation",b:["Train, compare and red-team large language models for accuracy, helpfulness and safety"]},
+    {y:"2022",w:"Feb – Aug",t:"Senior C++ engineer",c:"SenseOn",b:["Cross-platform C++ endpoint agent for Windows, Linux and macOS, with Python TDD","Antivirus alongside EDR; network connection detection with security researchers","Coached and delegated to junior engineers"]},
+    {y:"2021 – 2022",t:"Software engineer",c:"Provide Technologies",b:["Go messaging system handling gigabytes per second for Web3 smart-contract workflows","TypeScript and React front ends, Docker and AWS deployments"]},
+    {y:"2018 – 2021",t:"Software engineer",c:"McAfee",b:["Low-level C++ Windows security components protecting millions of endpoints","Built an endpoint event database storing hundreds of thousands of events per second","Performance work behind top scores in independent AV-TEST testing"]},
+    {y:"2016 – 2017",t:"Software engineering intern",c:"McAfee (Intel Security)",b:["C# and Python tooling for test automation and performance measurement"]}
+  ],
+  skills:[["Languages","C++, C#, Go, Python, Rust, TypeScript, Lua"],["Systems","Win32, IPC, kernel integration, multithreading, WinDbg, ETW, profiling"],["Data and cloud","PostgreSQL, SQLite, MySQL, LMDB, Azure, AWS, Google Cloud, Docker, Kubernetes"],["Practice","TDD, CI and build automation, agile, mentoring"]],
+  edu:"BSc Computer Science, First Class Honours, Brunel University London (2014 – 2018)",
+};
+/* latest posts, written into the homepage by Hugo */
+ME.posts=(()=>{const d=document.getElementById("posts-data");try{return d?JSON.parse(d.textContent):[]}catch(e){return[]}})();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ext=(l,u,cls="")=>`<a${cls?` class="${cls}"`:""} href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a>`;
+/* low-poly texture for logo tiles: a jittered grid split into triangles, shaded from the tile colour (lit from the top left) */
+const lowpoly=(hex,seedStr)=>{let h=1779033703;for(const c of seedStr)h=Math.imul(h^c.charCodeAt(0),3432918353)>>>0;
+  const rnd=()=>{h=(h+0x6D2B79F5)>>>0;let t=h;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296};
+  const n=parseInt(hex.slice(1),16),R=n>>16,G=n>>8&255,B=n&255,W=630,H=500,cols=9,rows=7,cw=W/cols,ch=H/rows,P=[];
+  for(let y=0;y<=rows;y++){P.push([]);for(let x=0;x<=cols;x++){const jx=x>0&&x<cols?(rnd()-.5)*cw*.8:0,jy=y>0&&y<rows?(rnd()-.5)*ch*.8:0;P[y].push([x*cw+jx,y*ch+jy])}}
+  const shade=(pts)=>{const cx=(pts[0][0]+pts[1][0]+pts[2][0])/3,cy=(pts[0][1]+pts[1][1]+pts[2][1])/3;
+    const k=.13*(1-(cx/W+cy/H))+(rnd()-.5)*.09,f=v=>Math.round(k>0?v+(255-v)*k:v*(1+k));return`rgb(${f(R)},${f(G)},${f(B)})`};
+  let out="";const tri=(a,b,c)=>{const c_=shade([a,b,c]);out+=`<path d="M${a.map(v=>v.toFixed(1))}L${b.map(v=>v.toFixed(1))}L${c.map(v=>v.toFixed(1))}Z" fill="${c_}" stroke="${c_}" stroke-width=".8"/>`};
+  for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){const a=P[y][x],b=P[y][x+1],c=P[y+1][x],d=P[y+1][x+1];if((x+y)%2){tri(a,b,d);tri(a,d,c)}else{tri(a,b,c);tri(b,d,c)}}
+  return`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${W} ${H}' preserveAspectRatio='xMidYMid slice'>${out.replace(/"/g,"'")}</svg>`)}")`};
+const pic=(p,cls="")=>p.img?`<div class="${cls}"><img src="${esc(p.img)}" alt="${esc(p.alt||p.t+" cover")}" loading="lazy"></div>`:`<div class="${cls} logo" style="background:${esc(p.bg)} ${esc(lowpoly(p.bg,p.t))} center/cover no-repeat"><img src="${esc(p.logo)}" alt="${esc(p.t)} logo"></div>`;
+const ICON={GitHub:"M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57l-.02-2.04c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.34-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.81 5.62-5.48 5.92.43.37.82 1.1.82 2.22l-.02 3.29c0 .31.21.69.83.57A12 12 0 0 0 12 .3",LinkedIn:"M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z","itch.io":"M3.2 3h17.6l2.2 5.6a2.75 2.75 0 0 1-5.5.2 2.75 2.75 0 0 1-5.5 0 2.75 2.75 0 0 1-5.5 0A2.75 2.75 0 0 1 1 8.6zM3 12.2a4.4 4.4 0 0 0 3-.9 4.6 4.6 0 0 0 6 0 4.6 4.6 0 0 0 6 0 4.4 4.4 0 0 0 3 .9V20a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 20zm6.5 2.6-1.2 1.2H7v1.6h1.3l1.2 1.2h5l1.2-1.2H17V16h-1.3l-1.2-1.2z"};
+const ilink=([l,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${ICON[l]?`<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="${ICON[l]}"/></svg>`:""}${esc(l)}</a>`;
+const pts=p=>p.pts?`<ul class="pts">${p.pts.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"";
+const plinks=p=>p.l.map(([l,u])=>ext(l+" ↗",u)).join("");
+
+const renderHome=()=>`<section class="gl hero"><div class="av"><img src="/img/avatar.webp" alt="Lego minifigure of Elliot at a laptop"></div><div><h1>${esc(ME.name)}</h1><p class="role">${esc(ME.role)}</p><p class="bio">${esc(ME.bio)}</p><ul class="pills">${ME.links.map(x=>`<li>${ilink(x)}</li>`).join("")}<li class="here"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.3" fill="currentColor"/></svg>${esc(ME.place)}</li></ul></div></section>
+<h2 id="g-projects">Projects</h2>
+<div class="grid">${ME.projects.map(p=>`<article class="gl card${p.feat?" big":""}">${pic(p,"im")}<div class="tx"><h3>${esc(p.t)}</h3><span class="k">${esc(p.k)} · ${esc(p.y)} · ${esc(p.s)}</span><p>${esc(p.d)}</p>${pts(p)}<div class="pl">${p.l.map(([l,u])=>ext(l,u)).join("")}</div></div></article>`).join("")}</div>
+<h2 id="g-experience">Experience</h2>
+<div class="gl panel">${ME.xp.map(x=>`<div class="job"><div class="when">${esc(x.y)}${x.w?`<small>${esc(x.w)}</small>`:""}</div><div><h3>${esc(x.t)}</h3><p>${esc(x.c)}</p></div><ul>${x.b.map(b=>`<li>${esc(b)}</li>`).join("")}</ul></div>`).join("")}</div>
+<div class="two"><div class="gl" id="g-skills"><h2>Skills</h2>${ME.skills.map(([k,v])=>`<div class="sk"><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join("")}<div class="sk"><b>Education</b><span>${esc(ME.edu)}</span></div></div>
+<div class="gl" id="g-writing"><h2>Blog</h2><ul class="posts">${ME.posts.map(p=>`<li><a href="${esc(p.u)}">${esc(p.t)}</a><time>${esc(p.d)}</time></li>`).join("")}</ul><p class="more"><a class="back" href="/posts/">All posts →</a><a class="back" href="/tags/">Browse by tag</a></p></div></div>
+<div class="gl contact" id="g-contact"><h2>Get in touch</h2><ul class="pills"><li><button type="button" class="mailme"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Email me</span></button></li>${ME.links.map(x=>`<li>${ilink(x)}</li>`).join("")}</ul></div>`;
+
+
+/* ---- liquid-glass edge refraction ----
+   Chromium: SVG filter straight in backdrop-filter.
+   Firefox: no SVG backdrop filters, so the bar gets a layer that paints live copies of the page and
+   background with -moz-element(), and the same SVG filter runs on that layer as an ordinary CSS filter. */
+const canRefract=!!(navigator.userAgentData&&navigator.userAgentData.brands.some(b=>/Chrom/.test(b.brand)))&&CSS.supports("backdrop-filter","url(#x)");
+const canMozEl=!canRefract&&CSS.supports("background-image","-moz-element(#x)");
+const svgNS="http://www.w3.org/2000/svg";
+const fxHost=document.createElementNS(svgNS,"svg");fxHost.setAttribute("width","0");fxHost.setAttribute("height","0");fxHost.setAttribute("aria-hidden","true");fxHost.style.position="absolute";document.body.appendChild(fxHost);
+function dispMap(W,H,r,bz){
+  const c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");const im=g.createImageData(W,H),d=im.data;
+  const cx=W/2,cy=H/2,hx=W/2-r,hy=H/2-r;
+  for(let j=0;j<H;j++){const py=j+.5-cy,ay=Math.abs(py),sy=Math.sign(py);
+    for(let i=0;i<W;i++){const px=i+.5-cx,qx=Math.abs(px)-hx,qy=ay-hy;let sd,nx,ny;
+      if(qx>0&&qy>0){const L=Math.hypot(qx,qy);sd=L-r;nx=qx/L*Math.sign(px);ny=qy/L*sy}
+      else{sd=Math.max(qx,qy)-r;if(qx>qy){nx=Math.sign(px);ny=0}else{nx=0;ny=sy}}
+      const dist=-sd;let m=0;if(dist>0&&dist<bz){const t=1-dist/bz;m=t*t*(3-2*t)}
+      const k=(j*W+i)*4;d[k]=128-nx*m*127;d[k+1]=128-ny*m*127;d[k+2]=128;d[k+3]=255}}
+  g.putImageData(im,0,0);return c.toDataURL();
+}
+let glassRO=null,glassN=0,mzOff=null,glassIO=null;
+function teardownGlass(){if(glassIO){glassIO.disconnect();glassIO=null}if(glassRO){glassRO.disconnect();glassRO=null}if(mzOff){mzOff();mzOff=null}fxHost.innerHTML=""}
+function buildFilter(el){
+  const mz=el._mz,tgt=mz?mz.layer:el;
+  const W=Math.round(tgt.offsetWidth),H=Math.round(tgt.offsetHeight);if(W<2||H<2)return;
+  if(el._fx&&el._fx.W===W&&el._fx.H===H)return;
+  const cs=getComputedStyle(el);
+  const r=Math.max(0,Math.min((parseFloat(cs.borderTopLeftRadius)||0)-(mz?parseFloat(cs.borderTopWidth)||0:0),W/2,H/2));
+  const bz=Math.min(30,H/2.3,W/2.3),S=Math.round(bz*3),id="gf"+(++glassN);
+  const f=document.createElementNS(svgNS,"filter");
+  for(const[a,v]of Object.entries({id,x:0,y:0,width:W,height:H,filterUnits:"userSpaceOnUse","color-interpolation-filters":"sRGB"}))f.setAttribute(a,v);
+  f.innerHTML=`<feImage href="${dispMap(W,H,r,bz)}" x="0" y="0" width="${W}" height="${H}" preserveAspectRatio="none" result="map"/>
+<feGaussianBlur in="SourceGraphic" stdDeviation="3.5" result="bl"/>
+<feDisplacementMap in="bl" in2="map" scale="${S}" xChannelSelector="R" yChannelSelector="G" result="rgb"/>
+<feColorMatrix in="rgb" type="saturate" values="1.7"/>`;
+  if(el._fx)el._fx.f.remove();fxHost.appendChild(f);el._fx={W,H,f};
+  if(mz){tgt.style.filter=`url(#${id})`;tgt.style.clipPath=`inset(0 round ${r}px)`;mz.sync()}
+  else{el.style.backdropFilter=`url(#${id})`;el.classList.add("refr")}
+}
+function mozGlass(el){
+  const layer=document.createElement("div"),tint=document.createElement("div");
+  layer.className="mzl";tint.className="mzt";el.prepend(layer,tint);el.classList.add("mz");
+  const w=document.getElementById("g-w"),bg=document.getElementById("g-bgfx");
+  layer.style.backgroundImage="-moz-element(#g-w),-moz-element(#g-bgfx)";
+  const sync=()=>{const L=layer.getBoundingClientRect(),R=w.getBoundingClientRect(),B=bg.getBoundingClientRect();
+    layer.style.backgroundPosition=`${R.left-L.left}px ${R.top-L.top}px,${B.left-L.left}px ${B.top-L.top}px`};
+  let q=0;const tick=()=>{if(!q)q=requestAnimationFrame(()=>{q=0;sync()})};
+  addEventListener("scroll",tick,{passive:true});addEventListener("resize",tick);
+  el._mz={layer,sync};sync();
+  return()=>{removeEventListener("scroll",tick);removeEventListener("resize",tick);cancelAnimationFrame(q)};
+}
+function setupGlass(){
+  const vg=document.querySelector(".v-glass");
+  const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // low-power: start still on devices that look weak, then step down further if frames drop
+  const nav_=navigator,hints=(nav_.hardwareConcurrency&&nav_.hardwareConcurrency<4)||(nav_.deviceMemory&&nav_.deviceMemory<=2)||(nav_.connection&&nav_.connection.saveData);
+  let step=0;const STEPS=["still","lowfx"];
+  const down=()=>{if(step<STEPS.length)vg.classList.add(STEPS[step++])};
+  if(rm||hints)down();
+  let frames=0,bad=0,t0=0,warm=performance.now()+1500;
+  const watch=t=>{if(!vg.isConnected||step>=STEPS.length)return;
+    if(document.visibilityState!=="visible"||t<warm){t0=0;requestAnimationFrame(watch);return}
+    if(!t0){t0=t;frames=0}
+    frames++;
+    if(t-t0>=2000){const fps=frames*1000/(t-t0);if(fps<45){if(++bad>=2){down();bad=0;warm=t+1500}}else bad=0;t0=0}
+    requestAnimationFrame(watch)};
+  requestAnimationFrame(watch);
+  // nav: a glass highlight that slides to whichever link is hovered or focused
+  const nav=vg.querySelector(".bar nav"),blob=nav.querySelector(".blob");let lastX=null;
+  const goTo=a=>{const x=a.offsetLeft,y=a.offsetTop;
+    blob.style.setProperty("--bx",x+"px");blob.style.setProperty("--by",y+"px");blob.style.setProperty("--bw",a.offsetWidth+"px");blob.style.setProperty("--bh",a.offsetHeight+"px");
+    if(lastX===null){blob.style.transition="none";blob.offsetWidth;blob.style.transition=""}
+    lastX=x;blob.classList.add("on")};
+  nav.addEventListener("pointerover",e=>{const a=e.target.closest("a");if(a)goTo(a)});
+  nav.addEventListener("focusin",e=>{const a=e.target.closest("a");if(a)goTo(a)});
+  const hide=()=>{blob.classList.remove("on");lastX=null};
+  nav.addEventListener("pointerleave",()=>{if(!nav.contains(document.activeElement))hide()});
+  nav.addEventListener("focusout",e=>{if(!nav.contains(e.relatedTarget))hide()});
+  // menu jump: once the scroll settles, make the target section glow
+  const glowEls=id=>{const t=document.getElementById(id);if(!t)return[];
+    if(t.tagName==="H2"){const n=t.nextElementSibling;return[t,...(n&&n.classList.contains("grid")?[...n.children]:n?[n]:[])]}return[t]};
+  // panels get a separate glow layer, so their own shadows are never touched and the fade ends cleanly
+  const flash=id=>glowEls(id).forEach((el,i)=>{const d=Math.min(i,6)*.06+"s";
+    if(el.tagName==="H2"){el.classList.remove("glow");void el.offsetWidth;el.style.animationDelay=d;el.classList.add("glow");
+      el.addEventListener("animationend",()=>{el.classList.remove("glow");el.style.animationDelay=""},{once:true});return}
+    el.querySelectorAll(":scope>.glowfx").forEach(g=>g.remove());
+    const g=document.createElement("span");g.className="glowfx";g.setAttribute("aria-hidden","true");g.style.animationDelay=d;
+    g.addEventListener("animationend",()=>g.remove(),{once:true});el.appendChild(g)});
+  nav.addEventListener("click",e=>{const a=e.target.closest('a[href^="#g-"]');if(!a)return;const id=a.getAttribute("href").slice(1);
+    let done=false;const go=()=>{if(done)return;done=true;removeEventListener("scrollend",go);flash(id)};
+    addEventListener("scrollend",go,{once:true});setTimeout(go,"onscrollend" in window?1200:650)});
+  // arriving from another page via a menu link: jump to the section and make it glow
+  if(/^#g-/.test(location.hash)){const id=location.hash.slice(1),t=document.getElementById(id);
+    if(t)requestAnimationFrame(()=>{t.scrollIntoView({behavior:"instant"});setTimeout(()=>flash(id),250)})}
+  // cards: a soft highlight that follows the pointer
+  vg.querySelectorAll(".card").forEach(c=>c.addEventListener("pointermove",e=>{const r=c.getBoundingClientRect();c.style.setProperty("--mx",(e.clientX-r.left)+"px");c.style.setProperty("--my",(e.clientY-r.top)+"px")}));
+  // scroll reveal (skipped for reduced motion; content is visible without JS)
+  if(!rm&&"IntersectionObserver" in window){vg.classList.add("rv");
+    vg.querySelectorAll(".grid>.card").forEach((c,i)=>c.style.setProperty("--d",(i%3)*.08+"s"));
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px",threshold:0});
+    vg.querySelectorAll(".w>*").forEach(el=>io.observe(el));glassIO=io}
+  if(!canRefract&&!canMozEl)return;
+  const els=[...document.querySelectorAll(".v-glass .bar")];let t=0;
+  if(canMozEl){const offs=els.map(mozGlass);mzOff=()=>offs.forEach(f=>f())}
+  glassRO=new ResizeObserver(()=>{clearTimeout(t);t=setTimeout(()=>els.forEach(buildFilter),120)});
+  els.forEach(e=>glassRO.observe(e));
+}
+/* email: decoded only on click, so scrapers reading the source or the rendered page never see it */
+const mailAddr=()=>{const[k,e]=ME.mail;return String.fromCharCode(...e.map((c,i)=>c^((k+i*7)&255)))};
+document.addEventListener("click",e=>{const b=e.target.closest(".mailme");if(!b)return;const a=mailAddr();
+  b.querySelector("span").textContent=a;b.setAttribute("aria-label","Email "+a+" (opens your mail app)");location.href="mailto:"+a});
+const home=document.getElementById("g-w");
+if(home&&home.hasAttribute("data-home"))home.innerHTML=renderHome();
+if(document.querySelector(".v-glass"))setupGlass();
+}

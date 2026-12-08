@@ -1,11 +1,11 @@
 {{ define "main" }}
-<header class="band phead"><div class="wrap">
+<main class="w" id="g-w">
+<header class="gl phead">
   {{ if eq .Kind "term" }}<a class="back" href="{{ "/tags/" | relURL }}">← All tags</a>{{ end }}
   <h1>{{ if eq .Kind "term" }}Posts tagged “{{ .Title }}”{{ else if eq .Section "posts" }}Blog{{ else }}{{ .Title }}{{ end }}</h1>
-  {{ if eq .Section "posts" }}<p class="bio" style="margin-top:14px">Game jam retrospectives, engine experiments and other notes.</p>{{ end }}
-</div></header>
-<section class="band"><div class="wrap">
-  <ol class="posts">{{ range .Pages }}{{ partial "post-row.html" . }}{{ end }}</ol>
-  {{ if eq .Section "posts" }}<p class="more"><a class="btn" href="{{ "/tags/" | relURL }}">Browse by tag</a></p>{{ end }}
-</div></section>
+  {{ if eq .Section "posts" }}<p class="bio">Game jam retrospectives, engine experiments and other notes.</p>
+  <p class="more"><a class="back" href="{{ "/tags/" | relURL }}">Browse by tag →</a></p>{{ end }}
+</header>
+<ol class="gl plist">{{ range .Pages }}{{ partial "post-row.html" . }}{{ end }}</ol>
+</main>
 {{ end }}

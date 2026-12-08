@@ -3,9 +3,13 @@
 <head>
 {{ partial "head.html" . }}
 </head>
-<body id="top">
+<body>
+<div class="v-glass" data-bg="aurora" id="top">
+<div class="bgfx" id="g-bgfx" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 {{ partial "nav.html" . }}
-<main>{{ block "main" . }}{{ end }}</main>
+{{ block "main" . }}{{ end }}
 {{ partial "footer.html" . }}
+</div>
+<script src="{{ "js/site.js" | relURL }}"></script>
 </body>
 </html>
