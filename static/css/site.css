@@ -182,6 +182,8 @@ a{color:inherit}
 @media(prefers-reduced-motion:reduce){.v-glass *:not(.blob):not(.glow):not(.glowfx),.v-glass *::before,.v-glass *::after{animation:none!important;translate:none!important;scale:none!important;rotate:none!important}}
 @media(max-width:860px){.v-glass .card.big{flex-direction:column}.v-glass .card.big .im{min-height:0;aspect-ratio:63/50}.v-glass .two{grid-template-columns:minmax(0,1fr)}.v-glass .job{grid-template-columns:minmax(0,140px) minmax(0,1fr)}.v-glass .job ul{grid-column:2}}
 @media(max-width:640px){.v-glass .hero{grid-template-columns:minmax(0,1fr);padding:22px}.v-glass .hero .av{border-radius:28px;justify-self:start}.v-glass .hero .av img{width:120px;height:120px}.v-glass .job{grid-template-columns:minmax(0,1fr)}.v-glass .job ul{grid-column:auto}.v-glass .panel{padding:4px 18px}}
+/* phones: the intro is a centred profile card; the at-a-glance facts stay left-aligned in their grid */
+@media(max-width:640px){.v-glass .hero{text-align:center}.v-glass .hero .av{justify-self:center}.v-glass .hero .bio{margin-inline:auto}.v-glass .hero .pills{justify-content:center}.v-glass .avail{align-self:center}.v-glass .glance dl{text-align:left}}
 
 /* ===== Site shell and blog pages ===== */
 .v-glass .bar .home{text-decoration:none;color:inherit;border-radius:999px}
