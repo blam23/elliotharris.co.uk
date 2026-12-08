@@ -10,13 +10,13 @@ const ME={
   links:[["GitHub","https://github.com/blam23"],["LinkedIn","https://www.linkedin.com/in/elliotjamesharris"],["itch.io","https://blambear.itch.io"]],
   projects:[
     {t:"DoubleAgent",k:"Security",y:"2026",logo:"/img/doubleagent-jade.svg",bg:"#10241c",feat:true,d:"A security scanner that finds AI agent instruction files (AGENTS.md, CLAUDE.md, .cursorrules, skills, hooks) and flags planted or tampered ones that could hijack coding agents.",pts:["Scores each file 0–100 from content rules, provenance and shadowing","Detects prompt injection, hidden text and credential exfiltration, mapped to MITRE ATLAS","CLI with SARIF output for CI, a VS Code extension, and reversible quarantine"],s:"Rust",l:[["Source","https://github.com/blam23/DoubleAgent"]]},
-    {t:"AxEng",k:"Engine",y:"2026",img:"/img/axeng-shot.webp",alt:"AxEng: a top-down factory-building game running on the engine, with machines lit up at night",d:"A game engine in C++ with Lua scripting, rendering through Dawn (WebGPU).",s:"C++ · Lua · WebGPU",l:[["Source","https://github.com/blam23/AxEng"]]},
-    {t:"Broadside",k:"Game jam",y:"2026",img:"/img/broadside-shot.webp",alt:"Broadside: two pirate ships counting down to a battle, their holds full of items",d:"Pirate-ship auto-battler where you fight other players’ uploaded builds. GMTK Game Jam 2026.",s:"Godot",l:[["Play","https://blambear.itch.io/broadside-gmtk-2026"],["Write-up","/posts/gmtk-game-jam-2026/"]]},
-    {t:"Down the Rabbit Hole",k:"Game jam",y:"2026",img:"/img/rabbit-hole.webp",d:"Short minigames made with my niece to teach her game development. Brackeys Game Jam 2026.1.",s:"Godot",l:[["Play","https://blambear.itch.io/down-the-rabbit-hole"]]},
+    {t:"AxEng",k:"Engine",y:"2026",img:"/img/axeng-shot.webp",vid:"/vid/axeng.mp4",alt:"AxEng: a top-down factory-building game running on the engine, with machines lit up at night",d:"A game engine in C++ with Lua scripting, rendering through Dawn (WebGPU).",s:"C++ · Lua · WebGPU",l:[["Source","https://github.com/blam23/AxEng"]]},
+    {t:"Broadside",k:"Game jam",y:"2026",img:"/img/broadside.webp",vid:"/vid/broadside.mp4",d:"Pirate-ship auto-battler where you fight other players’ uploaded builds. GMTK Game Jam 2026.",s:"Godot",l:[["Play","https://blambear.itch.io/broadside-gmtk-2026"],["Write-up","/posts/gmtk-game-jam-2026/"]]},
+    {t:"Down the Rabbit Hole",k:"Game jam",y:"2026",img:"/img/rabbit-hole.webp",vid:"/vid/rabbit-hole.mp4",d:"Short minigames made with my niece to teach her game development. Brackeys Game Jam 2026.1.",s:"Godot",l:[["Play","https://blambear.itch.io/down-the-rabbit-hole"]]},
     {t:"QuickVolumeBar",k:"Tool",y:"2026",logo:"/img/quickvolumebar.svg",bg:"#ff48b0",d:"Quickly change volume for Windows overall, or per application.",s:"C# · Windows",l:[["Source","https://github.com/blam23/QuickVolumeBar"]]},
-    {t:"In The Loop (About Aliens)",k:"Game jam",y:"2025",img:"/img/in-the-loop-shot.webp",alt:"In The Loop: the player trading bullets with a government agent in a facility room",d:"Hand-drawn roguelike bullet hell. An alien keeps you in a time loop until you free it. GMTK Game Jam 2025.",s:"Godot",l:[["Play","https://blambear.itch.io/gmtk-2025"],["Write-up","/posts/gmtk-game-jam-2025/"]]},
-    {t:"Murmurs of Awakening",k:"Game jam",y:"2024",img:"/img/murmurs.webp",d:"Space roguelike: salvage enemy ship parts and bolt them onto your own. GMTK Game Jam 2024.",s:"Godot",l:[["Play","https://blambear.itch.io/murmurs-of-awakening"],["Write-up","/posts/gmtk-game-jam-2024/"]]},
-    {t:"Cookie Factory",k:"Game jam",y:"2023",img:"/img/cookie-factory.webp",d:"A rhythm clicker that reverses the idle game: you do all the work. GMTK Game Jam 2023.",s:"Unity · C#",l:[["Download","https://blambear.itch.io/cookie-factory"],["Write-up","/posts/gmtk-game-jam-2023/"]]},
+    {t:"In The Loop (About Aliens)",k:"Game jam",y:"2025",img:"/img/in-the-loop.webp",vid:"/vid/in-the-loop.mp4",d:"Hand-drawn roguelike bullet hell. An alien keeps you in a time loop until you free it. GMTK Game Jam 2025.",s:"Godot",l:[["Play","https://blambear.itch.io/gmtk-2025"],["Write-up","/posts/gmtk-game-jam-2025/"]]},
+    {t:"Murmurs of Awakening",k:"Game jam",y:"2024",img:"/img/murmurs.webp",vid:"/vid/murmurs.mp4",d:"Space roguelike: salvage enemy ship parts and bolt them onto your own. GMTK Game Jam 2024.",s:"Godot",l:[["Play","https://blambear.itch.io/murmurs-of-awakening"],["Write-up","/posts/gmtk-game-jam-2024/"]]},
+    {t:"Cookie Factory",k:"Game jam",y:"2023",img:"/img/cookie-factory.webp",vid:"/vid/cookie-factory.mp4",d:"A rhythm clicker that reverses the idle game: you do all the work. GMTK Game Jam 2023.",s:"Unity · C#",l:[["Download","https://blambear.itch.io/cookie-factory"],["Write-up","/posts/gmtk-game-jam-2023/"]]},
     {t:"Janus",k:"Tool",y:"2018",logo:"/img/janus.svg",bg:"#0068a8",d:"A simple one-way directory synchronisation tool.",s:"C#",l:[["Source","https://github.com/blam23/Janus"]]}
   ],
   xp:[
@@ -43,17 +43,16 @@ const lowpoly=(hex,seedStr)=>{let h=1779033703;for(const c of seedStr)h=Math.imu
   let out="";const tri=(a,b,c)=>{const c_=shade([a,b,c]);out+=`<path d="M${a.map(v=>v.toFixed(1))}L${b.map(v=>v.toFixed(1))}L${c.map(v=>v.toFixed(1))}Z" fill="${c_}" stroke="${c_}" stroke-width=".8"/>`};
   for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){const a=P[y][x],b=P[y][x+1],c=P[y+1][x],d=P[y+1][x+1];if((x+y)%2){tri(a,b,d);tri(a,d,c)}else{tri(a,b,c);tri(b,d,c)}}
   return`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${W} ${H}' preserveAspectRatio='xMidYMid slice'>${out.replace(/"/g,"'")}</svg>`)}")`};
-const pic=(p,cls="")=>p.img?`<div class="${cls}"><img src="${esc(p.img)}" alt="${esc(p.alt||p.t+" cover")}" loading="lazy"></div>`:`<div class="${cls} logo" style="background:${esc(p.bg)} ${esc(lowpoly(p.bg,p.t))} center/cover no-repeat"><img src="${esc(p.logo)}" alt="${esc(p.t)} logo"></div>`;
+const pic=(p,cls="")=>p.img?`<div class="${cls}"${p.vid?` data-vid="${esc(p.vid)}"`:""}><img src="${esc(p.img)}" alt="${esc(p.alt||p.t+" cover")}" loading="lazy"></div>`:`<div class="${cls} logo" style="background:${esc(p.bg)} ${esc(lowpoly(p.bg,p.t))} center/cover no-repeat"><img src="${esc(p.logo)}" alt="${esc(p.t)} logo"></div>`;
 const ICON={GitHub:"M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57l-.02-2.04c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.34-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.81 5.62-5.48 5.92.43.37.82 1.1.82 2.22l-.02 3.29c0 .31.21.69.83.57A12 12 0 0 0 12 .3",LinkedIn:"M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z","itch.io":"M3.2 3h17.6l2.2 5.6a2.75 2.75 0 0 1-5.5.2 2.75 2.75 0 0 1-5.5 0 2.75 2.75 0 0 1-5.5 0A2.75 2.75 0 0 1 1 8.6zM3 12.2a4.4 4.4 0 0 0 3-.9 4.6 4.6 0 0 0 6 0 4.6 4.6 0 0 0 6 0 4.4 4.4 0 0 0 3 .9V20a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 20zm6.5 2.6-1.2 1.2H7v1.6h1.3l1.2 1.2h5l1.2-1.2H17V16h-1.3l-1.2-1.2z"};
 const ilink=([l,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${ICON[l]?`<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="${ICON[l]}"/></svg>`:""}${esc(l)}</a>`;
 const pts=p=>p.pts?`<ul class="pts">${p.pts.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"";
 const plinks=p=>p.l.map(([l,u])=>ext(l+" ↗",u)).join("");
 
 const renderHome=()=>`<section class="gl hero"><div class="av"><img src="/img/avatar.webp" alt="Lego minifigure of Elliot at a laptop"></div><div><h1>${esc(ME.name)}</h1><p class="role">${esc(ME.role)}</p><p class="bio">${esc(ME.bio)}</p><ul class="pills">${ME.links.map(x=>`<li>${ilink(x)}</li>`).join("")}<li class="here"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.3" fill="currentColor"/></svg>${esc(ME.place)}</li></ul></div><aside class="glance" aria-label="At a glance"><p class="avail"><i aria-hidden="true"></i>Open to work</p><dl>${ME.glance.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${Array.isArray(v)?`<a href="${esc(v[1])}">${esc(v[0])}</a>`:esc(v)}</dd></div>`).join("")}</dl></aside></section>
-<h2 id="g-projects">Projects</h2>
+<div class="gl sect" id="g-projects"><h2>Projects</h2><a class="back" href="${esc(ME.links[0][1])}">More on GitHub →</a></div>
 <div class="grid">${ME.projects.map(p=>`<article class="gl card${p.feat?" big":""}">${pic(p,"im")}<div class="tx"><h3>${esc(p.t)}</h3><span class="k">${esc(p.k)} · ${esc(p.y)} · ${esc(p.s)}</span><p>${esc(p.d)}</p>${pts(p)}<div class="pl">${p.l.map(([l,u])=>ext(l,u)).join("")}</div></div></article>`).join("")}</div>
-<h2 id="g-experience">Experience</h2>
-<div class="gl panel">${ME.xp.map(x=>`<div class="job"><div class="when">${esc(x.y)}${x.w?`<small>${esc(x.w)}</small>`:""}</div><div><h3>${esc(x.t)}</h3><p>${esc(x.c)}</p></div><ul>${x.b.map(b=>`<li>${esc(b)}</li>`).join("")}</ul></div>`).join("")}</div>
+<div class="gl panel" id="g-experience"><h2>Experience</h2>${ME.xp.map(x=>`<div class="job"><div class="when">${esc(x.y)}${x.w?`<small>${esc(x.w)}</small>`:""}</div><div><h3>${esc(x.t)}</h3><p>${esc(x.c)}</p></div><ul>${x.b.map(b=>`<li>${esc(b)}</li>`).join("")}</ul></div>`).join("")}</div>
 <div class="two"><div class="gl" id="g-skills"><h2>Skills</h2>${ME.skills.map(([k,v])=>`<div class="sk"><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join("")}<div class="sk"><b>Education</b><span>${esc(ME.edu)}</span></div></div>
 <div class="gl" id="g-writing"><h2>Blog</h2><ul class="posts">${ME.posts.map(p=>`<li><a href="${esc(p.u)}">${esc(p.t)}</a><time>${esc(p.d)}</time></li>`).join("")}</ul><p class="more"><a class="back" href="/posts/">All posts →</a><a class="back" href="/tags/">Browse by tag</a></p></div></div>
 <div class="gl contact" id="g-contact"><h2>Get in touch</h2><ul class="pills"><li><button type="button" class="mailme"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Email me</span></button></li>${ME.links.map(x=>`<li>${ilink(x)}</li>`).join("")}</ul></div>`;
@@ -109,22 +108,50 @@ function mozGlass(el){
   el._mz={layer,sync};sync();
   return()=>{removeEventListener("scroll",tick);removeEventListener("resize",tick);cancelAnimationFrame(q)};
 }
+/* ---- pre-blurred panel backgrounds ----
+   Draws the static aurora at 1/8 size, then applies what backdrop-filter:blur(26px) saturate(180%) plus the panel tint would,
+   once per window size. Every panel gets a small copy, which the GPU scales up. */
+function frostPixels(bg,land){
+  const K=8,SIG=26/K,SAT=1.8,TINT=[20,22,38],TA=.64;
+  const W=bg.clientWidth,H=bg.clientHeight,w=Math.ceil(W/K),h=Math.ceil(H/K);if(!w||!h)return null;
+  const cols=e=>getComputedStyle(e).backgroundImage.match(/rgba?\([^)]+\)/g)||[];
+  const c=document.createElement("canvas");c.width=w;c.height=h;const g=c.getContext("2d",{willReadFrequently:true});
+  const base=cols(bg),lg=g.createLinearGradient(0,0,0,H/K);[0,.55,1].forEach((p,i)=>lg.addColorStop(p,base[i]));
+  g.fillStyle=lg;g.fillRect(0,0,w,h);
+  for(const e of bg.querySelectorAll("i")){const cs=getComputedStyle(e),m=new DOMMatrix(cs.transform),a=e.offsetWidth/2,b=e.offsetHeight/2,[c0,c1]=cols(e);
+    const rg=g.createRadialGradient(0,0,0,0,0,1);rg.addColorStop(0,c0);rg.addColorStop(.55,c1);rg.addColorStop(1,c1.replace(/[\d.]+\)$/,"0)"));
+    g.setTransform(1/K,0,0,1/K,0,0);g.translate(e.offsetLeft+a,e.offsetTop+b);g.transform(m.a,m.b,m.c,m.d,m.e,m.f);g.scale(a,b);
+    g.globalAlpha=+cs.opacity;g.fillStyle=rg;g.beginPath();g.arc(0,0,1,0,7);g.fill()}
+  // the landscape: same centred, repeating tile as .land in the CSS
+  const le=bg.querySelector(".land");
+  if(le&&land&&land.naturalWidth){const lh=le.offsetHeight,tw=lh*land.naturalWidth/land.naturalHeight;g.setTransform(1/K,0,0,1/K,0,0);g.globalAlpha=1;
+    let x=(W-tw)/2;while(x>0)x-=tw;for(;x<W;x+=tw)g.drawImage(land,x,H-lh,tw,lh)}
+  const im=g.getImageData(0,0,w,h),d=im.data,R=Math.ceil(SIG*3),k=[];let sum=0;
+  for(let i=-R;i<=R;i++){const v=Math.exp(-i*i/(2*SIG*SIG));k.push(v);sum+=v}
+  const pass=(src,n,step,lines,lstep)=>{const out=new Float32Array(src.length);
+    for(let l=0;l<lines;l++)for(let x=0;x<n;x++){let r=0,gr=0,b=0;
+      for(let i=-R;i<=R;i++){const q=(l*lstep+Math.min(n-1,Math.max(0,x+i))*step)*4,v=k[i+R];r+=src[q]*v;gr+=src[q+1]*v;b+=src[q+2]*v}
+      const o=(l*lstep+x*step)*4;out[o]=r/sum;out[o+1]=gr/sum;out[o+2]=b/sum}
+    return out};
+  const f=pass(pass(d,w,1,h,w),h,w,w,1);
+  for(let o=0;o<d.length;o+=4){const L=.213*f[o]+.715*f[o+1]+.072*f[o+2];
+    for(let i=0;i<3;i++)d[o+i]=Math.min(255,Math.max(0,L+(f[o+i]-L)*SAT))*(1-TA)+TINT[i]*TA}
+  return{im,w,h,K};
+}
+function frost(vg){
+  const bg=document.getElementById("g-bgfx");if(!bg||!("ResizeObserver" in window))return;
+  const cs=[...vg.querySelectorAll(".gl:not(.bar,.menu)")].map(p=>{const s=document.createElement(p.tagName==="UL"||p.tagName==="OL"?"li":"span"),c=document.createElement("canvas");
+    s.className="frost";s.setAttribute("aria-hidden","true");s.appendChild(c);p.appendChild(s);return c});
+  if(!cs.length)return;
+  const land=new Image(),draw=()=>{const px=frostPixels(bg,land);if(!px)return;
+    for(const c of cs){c.width=px.w;c.height=px.h;c.style.width=px.w*px.K+"px";c.style.height=px.h*px.K+"px";c.getContext("2d",{alpha:false}).putImageData(px.im,0,0)}};
+  const le=bg.querySelector(".land"),u=le&&getComputedStyle(le).backgroundImage.match(/url\("?([^")]+)/);
+  if(u){land.onload=draw;land.src=u[1]}
+  new ResizeObserver(draw).observe(bg);
+}
 function setupGlass(){
   const vg=document.querySelector(".v-glass");
   const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  // low-power: start still on devices that look weak, then step down further if frames drop
-  const nav_=navigator,hints=(nav_.hardwareConcurrency&&nav_.hardwareConcurrency<4)||(nav_.deviceMemory&&nav_.deviceMemory<=2)||(nav_.connection&&nav_.connection.saveData);
-  let step=0;const STEPS=["still","lowfx"];
-  const down=()=>{if(step<STEPS.length)vg.classList.add(STEPS[step++])};
-  if(rm||hints)down();
-  let frames=0,bad=0,t0=0,warm=performance.now()+1500;
-  const watch=t=>{if(!vg.isConnected||step>=STEPS.length)return;
-    if(document.visibilityState!=="visible"||t<warm){t0=0;requestAnimationFrame(watch);return}
-    if(!t0){t0=t;frames=0}
-    frames++;
-    if(t-t0>=2000){const fps=frames*1000/(t-t0);if(fps<45){if(++bad>=2){down();bad=0;warm=t+1500}}else bad=0;t0=0}
-    requestAnimationFrame(watch)};
-  requestAnimationFrame(watch);
   // nav: a glass highlight that slides to whichever link is hovered or focused
   const nav=vg.querySelector(".bar nav"),blob=nav.querySelector(".blob");let lastX=null;
   const goTo=a=>{const x=a.offsetLeft,y=a.offsetTop;
@@ -142,11 +169,9 @@ function setupGlass(){
     return Math.max(0,Math.min(se.scrollHeight-innerHeight,y-pad))};
   // menu jump: once the scroll settles, make the target section glow
   const glowEls=id=>{const t=document.getElementById(id);if(!t)return[];
-    if(t.tagName==="H2"){const n=t.nextElementSibling;return[t,...(n&&n.classList.contains("grid")?[...n.children]:n?[n]:[])]}return[t]};
+    const n=t.nextElementSibling;return[t,...(n&&n.classList.contains("grid")?n.children:[])]};
   // panels get a separate glow layer, so their own shadows are never touched and the fade ends cleanly
   const flash=id=>glowEls(id).forEach((el,i)=>{const d=Math.min(i,6)*.06+"s";
-    if(el.tagName==="H2"){el.classList.remove("glow");void el.offsetWidth;el.style.animationDelay=d;el.classList.add("glow");
-      el.addEventListener("animationend",()=>{el.classList.remove("glow");el.style.animationDelay=""},{once:true});return}
     el.querySelectorAll(":scope>.glowfx").forEach(g=>g.remove());
     const g=document.createElement("span");g.className="glowfx";g.setAttribute("aria-hidden","true");g.style.animationDelay=d;
     g.addEventListener("animationend",()=>g.remove(),{once:true});el.appendChild(g)});
@@ -170,16 +195,35 @@ function setupGlass(){
     document.addEventListener("click",e=>{if(!tb.contains(e.target))set(false)});
     addEventListener("keydown",e=>{if(e.key==="Escape"&&tb.classList.contains("open")){set(false);burger.focus()}});
     matchMedia("(min-width:641px)").addEventListener("change",()=>set(false))}
+  frost(vg);
+  // fade a section in; once its slide has finished, its panels can show the pre-blurred background
+  const reveal=el=>{el.classList.add("in");setTimeout(()=>el.classList.add("done"),1150)};
   // arriving from another page via a menu link: jump to the section and make it glow
   if(/^#g-/.test(location.hash)){const id=location.hash.slice(1),t=document.getElementById(id);
-    if(t){for(const c of vg.querySelector(".w").children){c.classList.add("in");if(c.contains(t))break} // no fade-in offset above the target, so every jump lands in the same place
+    if(t){for(const c of vg.querySelector(".w").children){reveal(c);if(c.contains(t))break} // no fade-in offset above the target, so every jump lands in the same place
       requestAnimationFrame(()=>{scrollTo({top:jumpDest(id),behavior:"instant"});setTimeout(()=>flash(id),250)})}}
+  // hidden constellation: joins up while the pointer is near it
+  const con=vg.querySelector(".dacon");
+  if(con){let r=null;addEventListener("resize",()=>{r=null});
+    addEventListener("pointermove",e=>{r=r||con.getBoundingClientRect();con.classList.toggle("on",r.width>0&&e.pointerType!=="touch"&&Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)<r.width/2+45)},{passive:true})}
+  // game cards: play a short silent clip over the still while hovered or focused; nothing downloads until then
+  if(!rm&&!(navigator.connection&&navigator.connection.saveData))vg.querySelectorAll(".card").forEach(card=>{
+    const im=card.querySelector("[data-vid]");if(!im)return;let v=null,wait=0,hov=false,foc=false;
+    const start=()=>{if(!v){v=document.createElement("video");v.muted=v.loop=v.playsInline=true;v.disablePictureInPicture=true;v.tabIndex=-1;v.setAttribute("aria-hidden","true");
+        v.addEventListener("playing",()=>{if(hov||foc)v.classList.add("on")});v.src=im.dataset.vid;im.appendChild(v)}
+      v.currentTime=0;v.play().catch(()=>{})};
+    const sync=()=>{clearTimeout(wait);if(hov||foc){if(!v||v.paused)wait=setTimeout(start,150);else v.classList.add("on")}
+      else if(v){v.classList.remove("on");wait=setTimeout(()=>v.pause(),350)}}; // pause once faded out
+    card.addEventListener("pointerenter",e=>{if(e.pointerType!=="touch"){hov=true;sync()}});
+    card.addEventListener("pointerleave",()=>{hov=false;sync()});
+    card.addEventListener("focusin",e=>{if(e.target.matches(":focus-visible")){foc=true;sync()}});
+    card.addEventListener("focusout",()=>{foc=false;sync()})});
   // cards: a soft highlight that follows the pointer
   vg.querySelectorAll(".card").forEach(c=>c.addEventListener("pointermove",e=>{const r=c.getBoundingClientRect();c.style.setProperty("--mx",(e.clientX-r.left)+"px");c.style.setProperty("--my",(e.clientY-r.top)+"px")}));
   // scroll reveal (skipped for reduced motion; content is visible without JS)
   if(!rm&&"IntersectionObserver" in window){vg.classList.add("rv");
     vg.querySelectorAll(".grid>.card").forEach((c,i)=>c.style.setProperty("--d",(i%3)*.08+"s"));
-    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px",threshold:0});
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){reveal(e.target);io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px",threshold:0});
     vg.querySelectorAll(".w>*").forEach(el=>io.observe(el));glassIO=io}
   if(!canRefract&&!canMozEl)return;
   const els=[...document.querySelectorAll(".v-glass .bar,.v-glass .menu")];let t=0;
