@@ -145,9 +145,25 @@ function setupGlass(){
     el.querySelectorAll(":scope>.glowfx").forEach(g=>g.remove());
     const g=document.createElement("span");g.className="glowfx";g.setAttribute("aria-hidden","true");g.style.animationDelay=d;
     g.addEventListener("animationend",()=>g.remove(),{once:true});el.appendChild(g)});
-  nav.addEventListener("click",e=>{const a=e.target.closest('a[href^="#g-"]');if(!a)return;const id=a.getAttribute("href").slice(1);
-    let done=false;const go=()=>{if(done)return;done=true;removeEventListener("scrollend",go);flash(id)};
-    addEventListener("scrollend",go,{once:true});setTimeout(go,"onscrollend" in window?1200:650)});
+  vg.querySelectorAll(".bar nav,.menu").forEach(n=>n.addEventListener("click",e=>{const a=e.target.closest('a[href^="#g-"]');if(!a)return;const id=a.getAttribute("href").slice(1);
+    // work out whether the jump will scroll at all: if not (already there, or the page can't scroll further), glow at once
+    const t=document.getElementById(id);if(!t)return;
+    const pad=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||0,se=document.scrollingElement;
+    const dest=Math.max(0,Math.min(se.scrollHeight-innerHeight,t.getBoundingClientRect().top+scrollY-pad));
+    if(Math.abs(dest-scrollY)<3){flash(id);return}
+    // otherwise glow when the scroll settles: scrollend, or 120ms after the last scroll event where scrollend isn't supported
+    let done=false,q=0;const go=()=>{if(done)return;done=true;clearTimeout(q);removeEventListener("scroll",onS);removeEventListener("scrollend",go);flash(id)};
+    const onS=()=>{clearTimeout(q);q=setTimeout(go,"onscrollend" in window?400:120)};
+    addEventListener("scroll",onS,{passive:true});addEventListener("scrollend",go);q=setTimeout(go,1500)}));
+  // phones: hamburger toggles the dropdown; tapping a link, outside, or Escape closes it
+  const tb=vg.querySelector(".topbar"),burger=tb&&tb.querySelector(".burger");
+  if(burger){const menu=tb.querySelector(".menu");
+    const set=o=>{tb.classList.toggle("open",o);burger.setAttribute("aria-expanded",o);burger.setAttribute("aria-label",o?"Close menu":"Open menu")};
+    burger.addEventListener("click",()=>set(!tb.classList.contains("open")));
+    menu.addEventListener("click",e=>{if(e.target.closest("a"))set(false)});
+    document.addEventListener("click",e=>{if(!tb.contains(e.target))set(false)});
+    addEventListener("keydown",e=>{if(e.key==="Escape"&&tb.classList.contains("open")){set(false);burger.focus()}});
+    matchMedia("(min-width:641px)").addEventListener("change",()=>set(false))}
   // arriving from another page via a menu link: jump to the section and make it glow
   if(/^#g-/.test(location.hash)){const id=location.hash.slice(1),t=document.getElementById(id);
     if(t)requestAnimationFrame(()=>{t.scrollIntoView({behavior:"instant"});setTimeout(()=>flash(id),250)})}
@@ -159,7 +175,7 @@ function setupGlass(){
     const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px",threshold:0});
     vg.querySelectorAll(".w>*").forEach(el=>io.observe(el));glassIO=io}
   if(!canRefract&&!canMozEl)return;
-  const els=[...document.querySelectorAll(".v-glass .bar")];let t=0;
+  const els=[...document.querySelectorAll(".v-glass .bar,.v-glass .menu")];let t=0;
   if(canMozEl){const offs=els.map(mozGlass);mzOff=()=>offs.forEach(f=>f())}
   glassRO=new ResizeObserver(()=>{clearTimeout(t);t=setTimeout(()=>els.forEach(buildFilter),120)});
   els.forEach(e=>glassRO.observe(e));
