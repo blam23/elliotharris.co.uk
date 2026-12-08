@@ -135,6 +135,10 @@ function setupGlass(){
   const hide=()=>{blob.classList.remove("on");lastX=null};
   nav.addEventListener("pointerleave",()=>{if(!nav.contains(document.activeElement))hide()});
   nav.addEventListener("focusout",e=>{if(!nav.contains(e.relatedTarget))hide()});
+  // where a section should scroll to: layout position (ignores reveal transforms) minus the sticky-bar padding, clamped to the page
+  const jumpDest=id=>{const t=document.getElementById(id);if(!t)return null;let y=0;for(let e=t;e;e=e.offsetParent)y+=e.offsetTop;
+    const pad=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||0,se=document.scrollingElement;
+    return Math.max(0,Math.min(se.scrollHeight-innerHeight,y-pad))};
   // menu jump: once the scroll settles, make the target section glow
   const glowEls=id=>{const t=document.getElementById(id);if(!t)return[];
     if(t.tagName==="H2"){const n=t.nextElementSibling;return[t,...(n&&n.classList.contains("grid")?[...n.children]:n?[n]:[])]}return[t]};
@@ -146,11 +150,12 @@ function setupGlass(){
     const g=document.createElement("span");g.className="glowfx";g.setAttribute("aria-hidden","true");g.style.animationDelay=d;
     g.addEventListener("animationend",()=>g.remove(),{once:true});el.appendChild(g)});
   vg.querySelectorAll(".bar nav,.menu").forEach(n=>n.addEventListener("click",e=>{const a=e.target.closest('a[href^="#g-"]');if(!a)return;const id=a.getAttribute("href").slice(1);
-    // work out whether the jump will scroll at all: if not (already there, or the page can't scroll further), glow at once
-    const t=document.getElementById(id);if(!t)return;
-    const pad=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||0,se=document.scrollingElement;
-    const dest=Math.max(0,Math.min(se.scrollHeight-innerHeight,t.getBoundingClientRect().top+scrollY-pad));
+    // scroll ourselves, to where the section sits once its fade-in has finished (the browser would aim at its offset start position)
+    const dest=jumpDest(id);if(dest===null)return;
+    e.preventDefault();history.pushState(null,"","#"+id);
+    // no scroll needed (already there, or the page can't scroll further): glow at once
     if(Math.abs(dest-scrollY)<3){flash(id);return}
+    scrollTo({top:dest,behavior:rm?"instant":"smooth"});
     // otherwise glow when the scroll settles: scrollend, or 120ms after the last scroll event where scrollend isn't supported
     let done=false,q=0;const go=()=>{if(done)return;done=true;clearTimeout(q);removeEventListener("scroll",onS);removeEventListener("scrollend",go);flash(id)};
     const onS=()=>{clearTimeout(q);q=setTimeout(go,"onscrollend" in window?400:120)};
@@ -166,7 +171,8 @@ function setupGlass(){
     matchMedia("(min-width:641px)").addEventListener("change",()=>set(false))}
   // arriving from another page via a menu link: jump to the section and make it glow
   if(/^#g-/.test(location.hash)){const id=location.hash.slice(1),t=document.getElementById(id);
-    if(t)requestAnimationFrame(()=>{t.scrollIntoView({behavior:"instant"});setTimeout(()=>flash(id),250)})}
+    if(t){for(const c of vg.querySelector(".w").children){c.classList.add("in");if(c.contains(t))break} // no fade-in offset above the target, so every jump lands in the same place
+      requestAnimationFrame(()=>{scrollTo({top:jumpDest(id),behavior:"instant"});setTimeout(()=>flash(id),250)})}}
   // cards: a soft highlight that follows the pointer
   vg.querySelectorAll(".card").forEach(c=>c.addEventListener("pointermove",e=>{const r=c.getBoundingClientRect();c.style.setProperty("--mx",(e.clientX-r.left)+"px");c.style.setProperty("--my",(e.clientY-r.top)+"px")}));
   // scroll reveal (skipped for reduced motion; content is visible without JS)
