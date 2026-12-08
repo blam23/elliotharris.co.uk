@@ -5,6 +5,7 @@ const ME={
   role:"Software engineer: systems, backend and security",
   bio:"I build software close to the metal: low-level Windows security components, cross-platform endpoint agents and high-throughput backend services, tested rigorously. I’ve worked at McAfee, SenseOn and Provide Technologies, and lately I’m building DoubleAgent, an open-source scanner that protects AI coding agents.",
   place:"Aylesbury, Buckinghamshire",
+  glance:[["Experience","8+ years"],["Focus","Systems, security and backend"],["Now",["Building DoubleAgent →","#g-projects"]],["Education","BSc Computer Science, First"]],
   mail:[60,[89,47,38,56,55,43,14,12,6,9,235,250,208,251,247,211,201,157,217,174,230,186,189]], // obfuscated so the address never appears in the page source
   links:[["GitHub","https://github.com/blam23"],["LinkedIn","https://www.linkedin.com/in/elliotjamesharris"],["itch.io","https://blambear.itch.io"]],
   projects:[
@@ -48,7 +49,7 @@ const ilink=([l,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${ICON[
 const pts=p=>p.pts?`<ul class="pts">${p.pts.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"";
 const plinks=p=>p.l.map(([l,u])=>ext(l+" ↗",u)).join("");
 
-const renderHome=()=>`<section class="gl hero"><div class="av"><img src="/img/avatar.webp" alt="Lego minifigure of Elliot at a laptop"></div><div><h1>${esc(ME.name)}</h1><p class="role">${esc(ME.role)}</p><p class="bio">${esc(ME.bio)}</p><ul class="pills">${ME.links.map(x=>`<li>${ilink(x)}</li>`).join("")}<li class="here"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.3" fill="currentColor"/></svg>${esc(ME.place)}</li></ul></div></section>
+const renderHome=()=>`<section class="gl hero"><div class="av"><img src="/img/avatar.webp" alt="Lego minifigure of Elliot at a laptop"></div><div><h1>${esc(ME.name)}</h1><p class="role">${esc(ME.role)}</p><p class="bio">${esc(ME.bio)}</p><ul class="pills">${ME.links.map(x=>`<li>${ilink(x)}</li>`).join("")}<li class="here"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.3" fill="currentColor"/></svg>${esc(ME.place)}</li></ul></div><aside class="glance" aria-label="At a glance"><p class="avail"><i aria-hidden="true"></i>Open to work</p><dl>${ME.glance.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${Array.isArray(v)?`<a href="${esc(v[1])}">${esc(v[0])}</a>`:esc(v)}</dd></div>`).join("")}</dl></aside></section>
 <h2 id="g-projects">Projects</h2>
 <div class="grid">${ME.projects.map(p=>`<article class="gl card${p.feat?" big":""}">${pic(p,"im")}<div class="tx"><h3>${esc(p.t)}</h3><span class="k">${esc(p.k)} · ${esc(p.y)} · ${esc(p.s)}</span><p>${esc(p.d)}</p>${pts(p)}<div class="pl">${p.l.map(([l,u])=>ext(l,u)).join("")}</div></div></article>`).join("")}</div>
 <h2 id="g-experience">Experience</h2>

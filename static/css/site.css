@@ -137,6 +137,24 @@ a{color:inherit}
 .v-glass .card .pl a:first-child{background-image:linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,.08) 50%,rgba(255,255,255,.13));border-color:rgba(255,255,255,.2)}
 .v-glass .pills a:hover,.v-glass .pills .mailme:hover,.v-glass .card .pl a:hover{background-color:rgba(110,160,255,.24);border-color:rgba(150,185,255,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -6px 10px -6px rgba(160,195,255,.18),0 4px 12px rgba(0,0,0,.35)}
 .v-glass .pills a:active,.v-glass .pills .mailme:active,.v-glass .card .pl a:active{translate:0 1px;scale:.98;background-image:linear-gradient(180deg,rgba(0,0,0,.14),rgba(255,255,255,.03) 45%,rgba(255,255,255,.1));box-shadow:inset 0 2px 5px rgba(0,0,0,.5),inset 0 1px 1px rgba(0,0,0,.35),inset 0 -1px 0 rgba(255,255,255,.2),0 0 0 rgba(0,0,0,0)}
+/* hero: at-a-glance column on the right (moves under the intro on narrower screens) */
+.v-glass .hero{grid-template-columns:auto minmax(0,1fr) minmax(0,250px)}
+.v-glass .glance{align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:16px;padding-left:28px;border-left:1px solid var(--hair)}
+.v-glass .avail{display:inline-flex;align-items:center;gap:9px;align-self:flex-start;margin:0;padding:6px 14px 6px 12px;border-radius:999px;font:700 14px 'Funnel Display',sans-serif;background:rgba(47,224,168,.12);border:1px solid rgba(47,224,168,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.15)}
+.v-glass .avail i{width:8px;height:8px;border-radius:50%;background:#2fe0a8;box-shadow:0 0 8px #2fe0a8;animation:availpulse 2.4s ease-in-out infinite}
+@keyframes availpulse{50%{opacity:.6;box-shadow:0 0 14px 2px #2fe0a8}}
+.v-glass.still .avail i{animation-play-state:paused}
+.v-glass .glance dl{margin:0;display:grid;gap:11px}
+.v-glass .glance dt{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:600}
+.v-glass .glance dd{margin:1px 0 0;font:600 16px/1.35 'Funnel Display',sans-serif}
+.v-glass .glance dd a{text-decoration:none;padding-bottom:2px;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .35s var(--spring)}
+.v-glass .glance dd a:hover,.v-glass .glance dd a:focus-visible{background-size:100% 2px}
+@media(max-width:1020px){
+.v-glass .hero{grid-template-columns:auto minmax(0,1fr)}
+.v-glass .glance{grid-column:1/-1;align-items:flex-start;gap:14px;padding:20px 0 0;border-left:0;border-top:1px solid var(--hair)}
+.v-glass .glance dl{align-self:stretch;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 24px}
+}
+@media(max-width:700px){.v-glass .glance dl{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 20px}}
 /* sticky top bar; on phones the links fold into a hamburger dropdown, which refracts like the bar */
 .v-glass .topbar{position:sticky;top:12px;z-index:5;max-width:1160px;margin:0 auto 22px}
 .v-glass .topbar .bar{position:relative;top:auto;margin:0}
