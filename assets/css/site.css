@@ -12,7 +12,7 @@ a{color:inherit}
 .v-glass a:focus-visible{outline:3px solid currentColor;outline-offset:2px}
 
 /* ===== Glass ===== */
-.v-glass{--ink:light-dark(#11131f,#f2f3fa);--mute:light-dark(#4a4e63,#b4b8cc);--glass:light-dark(rgba(255,255,255,.58),rgba(8,14,42,.6));--glass2:light-dark(rgba(255,255,255,.34),rgba(255,255,255,.07));--edge:light-dark(rgba(255,255,255,.85),rgba(255,255,255,.22));--hair:light-dark(rgba(17,19,31,.1),rgba(255,255,255,.1));--ac:light-dark(#0a6cff,#7fb2ff);position:relative;isolation:isolate;color:var(--ink);padding:24px max(4vw,14px) 72px;min-height:calc(100svh - var(--swh,56px))}
+.v-glass{--ink:light-dark(#11131f,#f2f3fa);--mute:light-dark(#4a4e63,#b4b8cc);--glass:light-dark(rgba(255,255,255,.58),rgba(8,14,42,.6));--glass2:light-dark(rgba(255,255,255,.34),rgba(255,255,255,.07));--edge:light-dark(rgba(255,255,255,.85),rgba(255,255,255,.22));--hair:light-dark(rgba(17,19,31,.1),rgba(255,255,255,.1));--ac:light-dark(#0a6cff,#7fb2ff);position:relative;isolation:isolate;color:var(--ink);padding:24px max(4vw,14px) 30px;min-height:calc(100svh - var(--swh,56px))}
 /* background: aurora, static so the page costs nothing while idle */
 .v-glass .bgfx{position:fixed;inset:0;z-index:-1;overflow:hidden;will-change:transform;background-color:var(--b0)}
 .v-glass .bgfx::after{content:"";position:absolute;inset:0;pointer-events:none}
@@ -20,14 +20,26 @@ a{color:inherit}
 /* hills and pines along the bottom of the screen, in front of the stars; the tile repeats sideways */
 .v-glass .bgfx .land{position:absolute;left:0;right:0;bottom:0;z-index:1;height:clamp(120px,26vh,300px);background:url(../img/land.svg) 50% 100%/auto 100% repeat-x}
 /* aurora */
-.v-glass[data-bg=aurora]{--b0:light-dark(#e6eefb,#060a1c);--b1:light-dark(#f4f0ff,#0c1838);--b2:light-dark(#fdf3e7,#131a44)}
+.v-glass[data-bg=aurora]{--b0:light-dark(#e6eefb,#060a1c);--b1:light-dark(#f4f0ff,#0c1838);--b2:light-dark(#fdf3e7,#131a44);--a1:47,224,168;--a2:54,198,255;--a3:154,107,255;--a4:255,111,176;--stars:1}
+/* time of day, set in baseof.html: --b* is the sky from top to bottom, --a* the four aurora bands */
+.v-glass[data-sky=late]{--b0:#030a14;--b1:#06202a;--b2:#0b2c3a;--a1:57,240,140;--a2:32,214,170;--a3:40,150,190;--a4:110,110,235}
+.v-glass[data-sky=dawn]{--b0:#0b1434;--b1:#3b3d78;--b2:#ffb27a;--a1:56,140,200;--a2:112,132,236;--a3:232,124,176;--a4:255,186,120;--stars:.55}
+.v-glass[data-sky=dusk]{--b0:#0a0a26;--b1:#3a1f5c;--b2:#ff7d45;--a1:84,92,214;--a2:146,84,220;--a3:232,84,140;--a4:255,138,76;--stars:.7}
 .v-glass[data-bg=aurora] .bgfx{background-image:linear-gradient(var(--b0),var(--b1) 55%,var(--b2))}
-.v-glass[data-bg=aurora] .bgfx::after{background:url(../img/stars.svg) 0 0/920px 780px}
+.v-glass[data-bg=aurora] .bgfx::after{background:url(../img/stars.svg) 0 0/920px 780px;opacity:var(--stars)}
+/* hidden constellation in the right margin, where there's room: lines draw in when the pointer is near */
+.v-glass .dacon{position:absolute;z-index:1;left:calc(75% + 290px);top:17vh;width:min(150px,50vw - 610px);transform:translateX(-50%);overflow:visible}
+.v-glass .dacon path{fill:rgba(74,173,136,0);stroke:#7fe3bb;stroke-width:3;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;transition:stroke-dashoffset 1.1s ease,opacity .5s,fill .8s}
+.v-glass .dacon text{font:600 46px 'Funnel Display',sans-serif;fill:#d5f5e8;opacity:0;transition:opacity .6s}
+.v-glass .dacon.on path{fill:rgba(74,173,136,.16);stroke-dashoffset:0;opacity:.75}
+.v-glass .dacon.on text{opacity:.9;transition-delay:.5s}
+@media(max-width:1479px){.v-glass .dacon text{display:none}}
+@media(max-width:1379px){.v-glass .dacon{display:none}}
 .v-glass[data-bg=aurora] .bgfx i:nth-child(-n+4){display:block;border-radius:50%;opacity:light-dark(.6,.75)}
-.v-glass[data-bg=aurora] .bgfx i:nth-child(1){transform:translateX(-10vw) rotate(-16deg) scaleY(.8);width:150vmax;height:30vmax;left:-30vmax;top:4vh;background:radial-gradient(closest-side,#2fe0a8,rgba(47,224,168,.35) 55%,transparent)}
-.v-glass[data-bg=aurora] .bgfx i:nth-child(2){transform:translateX(8vw) rotate(10deg) scaleY(1.2);width:140vmax;height:24vmax;left:-10vmax;top:22vh;background:radial-gradient(closest-side,#36c6ff,rgba(54,198,255,.3) 55%,transparent)}
-.v-glass[data-bg=aurora] .bgfx i:nth-child(3){transform:translateX(-6vw) rotate(-8deg);width:130vmax;height:28vmax;left:-20vmax;top:46vh;background:radial-gradient(closest-side,#9a6bff,rgba(154,107,255,.3) 55%,transparent)}
-.v-glass[data-bg=aurora] .bgfx i:nth-child(4){transform:translateX(8vw) rotate(10deg) scaleY(1.2);width:90vmax;height:18vmax;right:-30vmax;top:70vh;background:radial-gradient(closest-side,#ff6fb0,rgba(255,111,176,.25) 55%,transparent)}
+.v-glass[data-bg=aurora] .bgfx i:nth-child(1){transform:translateX(-10vw) rotate(-16deg) scaleY(.8);width:150vmax;height:30vmax;left:-30vmax;top:4vh;background:radial-gradient(closest-side,rgb(var(--a1)),rgba(var(--a1),.35) 55%,transparent)}
+.v-glass[data-bg=aurora] .bgfx i:nth-child(2){transform:translateX(8vw) rotate(10deg) scaleY(1.2);width:140vmax;height:24vmax;left:-10vmax;top:22vh;background:radial-gradient(closest-side,rgb(var(--a2)),rgba(var(--a2),.3) 55%,transparent)}
+.v-glass[data-bg=aurora] .bgfx i:nth-child(3){transform:translateX(-6vw) rotate(-8deg);width:130vmax;height:28vmax;left:-20vmax;top:46vh;background:radial-gradient(closest-side,rgb(var(--a3)),rgba(var(--a3),.3) 55%,transparent)}
+.v-glass[data-bg=aurora] .bgfx i:nth-child(4){transform:translateX(8vw) rotate(10deg) scaleY(1.2);width:90vmax;height:18vmax;right:-30vmax;top:70vh;background:radial-gradient(closest-side,rgb(var(--a4)),rgba(var(--a4),.25) 55%,transparent)}
 .v-glass .mzl,.v-glass .mzt{position:absolute;inset:0;z-index:-1;pointer-events:none}
 .v-glass .mzl{background-repeat:no-repeat}
 .v-glass .mzt{border-radius:inherit;background:light-dark(rgba(255,255,255,.34),rgba(28,30,48,.32))}
@@ -99,8 +111,10 @@ a{color:inherit}
 .v-glass .posts a:hover{text-decoration-color:currentColor}
 .v-glass .posts a:hover::after,.v-glass .posts a:focus-visible::after{opacity:1;translate:0 0}
 .v-glass .posts time{color:var(--mute);font-size:14px}
-.v-glass .contact{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:24px 28px}
-.v-glass .contact h2{margin:0}
+.v-glass .contact,.v-glass .sect{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:24px 28px}
+.v-glass .contact h2,.v-glass .sect h2{margin:0}
+.v-glass .sect{padding:14px 26px}
+.v-glass .panel h2{margin:16px 0 14px}
 /* juice */
 .v-glass{text-shadow:0 1px 2px rgba(0,0,0,.4)}
 .v-glass h1{text-shadow:0 2px 6px rgba(0,0,0,.35)}
@@ -131,9 +145,7 @@ a{color:inherit}
 22%{box-shadow:0 0 0 1px rgba(47,224,168,.75),0 0 28px 2px rgba(47,224,168,.45),0 0 70px 8px rgba(54,198,255,.28)}
 55%{box-shadow:0 0 0 1px rgba(110,170,255,.6),0 0 30px 2px rgba(54,198,255,.4),0 0 80px 10px rgba(154,107,255,.3)}
 100%{box-shadow:0 0 0 1px rgba(154,107,255,0),0 0 30px 2px rgba(154,107,255,0),0 0 80px 10px rgba(255,111,176,0)}}
-@keyframes aglowtx{0%,100%{text-shadow:0 1px 2px rgba(0,0,0,.4)}30%{text-shadow:0 0 14px rgba(47,224,168,.8),0 0 30px rgba(54,198,255,.5)}65%{text-shadow:0 0 14px rgba(154,107,255,.7),0 0 30px rgba(54,198,255,.35)}}
 .v-glass .glowfx{position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;z-index:3;animation:aglow 1.8s ease-out forwards}
-.v-glass h2.glow{animation:aglowtx 1.8s ease-out}
 /* glass buttons: lit from above, press in on click */
 .v-glass .pills a,.v-glass .pills .mailme,.v-glass .card .pl a{background-color:rgba(110,160,255,0);background-image:linear-gradient(180deg,rgba(255,255,255,.17),rgba(255,255,255,.05) 50%,rgba(255,255,255,.09));border:1px solid rgba(255,255,255,.14);color:var(--ink);text-shadow:0 1px 1px rgba(0,0,0,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -6px 10px -6px rgba(255,255,255,.08),0 2px 6px rgba(0,0,0,.3);transition:background-color .3s,border-color .3s,box-shadow .12s,translate .12s ease-out,scale .12s ease-out}
 .v-glass .card .pl a:first-child{background-image:linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,.08) 50%,rgba(255,255,255,.13));border-color:rgba(255,255,255,.2)}
@@ -180,7 +192,7 @@ a{color:inherit}
 .v-glass .menu a:hover,.v-glass .menu a:focus-visible,.v-glass .menu a[aria-current]{background-color:rgba(110,160,255,.18);outline:none}
 .v-glass .menu a:focus-visible{box-shadow:inset 0 0 0 2px currentColor}
 }
-@media(prefers-reduced-motion:reduce){.v-glass *:not(.blob):not(.glow):not(.glowfx),.v-glass *::before,.v-glass *::after{animation:none!important;translate:none!important;scale:none!important;rotate:none!important}}
+@media(prefers-reduced-motion:reduce){.v-glass *:not(.blob):not(.glowfx),.v-glass *::before,.v-glass *::after{animation:none!important;translate:none!important;scale:none!important;rotate:none!important}}
 @media(max-width:860px){.v-glass .card.big{flex-direction:column}.v-glass .card.big .im{min-height:0;aspect-ratio:63/50}.v-glass .two{grid-template-columns:minmax(0,1fr)}.v-glass .job{grid-template-columns:minmax(0,140px) minmax(0,1fr)}.v-glass .job ul{grid-column:2}}
 @media(max-width:640px){.v-glass .hero{grid-template-columns:minmax(0,1fr);padding:22px}.v-glass .hero .av{border-radius:var(--r);justify-self:start}.v-glass .hero .av img{width:120px;height:120px}.v-glass .job{grid-template-columns:minmax(0,1fr)}.v-glass .job ul{grid-column:auto}.v-glass .panel{padding:4px 18px}}
 /* phones: the intro is a centred profile card; the at-a-glance facts stay left-aligned in their grid */
@@ -265,10 +277,10 @@ a{color:inherit}
 .v-glass .taglist a{min-height:42px;padding:0 16px}
 .v-glass .taglist span{font-size:13px;color:var(--mute)}
 
-/* footer */
-.v-glass .foot{max-width:1160px;margin:34px auto 0;padding:0 10px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;color:var(--mute);font-size:14px}
-.v-glass .foot a{text-decoration:none;color:inherit;transition:color .25s}
-.v-glass .foot a:hover{color:var(--ink)}
+/* footer: sits low, in the dark foreground of the landscape; the shadow is for short pages, where it lands on the sky */
+.v-glass .foot{max-width:1160px;margin:60px auto 0;padding:0 10px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;color:var(--ink);font-size:14px;text-shadow:0 1px 2px rgba(0,0,0,.8),0 0 10px rgba(4,7,20,.7)}
+.v-glass .foot a{text-decoration:none;color:inherit}
+.v-glass .foot a:hover{text-decoration:underline;text-underline-offset:3px}
 .v-glass noscript .gl{display:block;padding:28px 30px}
 
 @media(max-width:760px){

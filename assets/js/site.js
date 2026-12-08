@@ -50,10 +50,9 @@ const pts=p=>p.pts?`<ul class="pts">${p.pts.map(x=>`<li>${esc(x)}</li>`).join(""
 const plinks=p=>p.l.map(([l,u])=>ext(l+" ↗",u)).join("");
 
 const renderHome=()=>`<section class="gl hero"><div class="av"><img src="/img/avatar.webp" alt="Lego minifigure of Elliot at a laptop"></div><div><h1>${esc(ME.name)}</h1><p class="role">${esc(ME.role)}</p><p class="bio">${esc(ME.bio)}</p><ul class="pills">${ME.links.map(x=>`<li>${ilink(x)}</li>`).join("")}<li class="here"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.3" fill="currentColor"/></svg>${esc(ME.place)}</li></ul></div><aside class="glance" aria-label="At a glance"><p class="avail"><i aria-hidden="true"></i>Open to work</p><dl>${ME.glance.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${Array.isArray(v)?`<a href="${esc(v[1])}">${esc(v[0])}</a>`:esc(v)}</dd></div>`).join("")}</dl></aside></section>
-<h2 id="g-projects">Projects</h2>
+<div class="gl sect" id="g-projects"><h2>Projects</h2><a class="back" href="${esc(ME.links[0][1])}">More on GitHub →</a></div>
 <div class="grid">${ME.projects.map(p=>`<article class="gl card${p.feat?" big":""}">${pic(p,"im")}<div class="tx"><h3>${esc(p.t)}</h3><span class="k">${esc(p.k)} · ${esc(p.y)} · ${esc(p.s)}</span><p>${esc(p.d)}</p>${pts(p)}<div class="pl">${p.l.map(([l,u])=>ext(l,u)).join("")}</div></div></article>`).join("")}</div>
-<h2 id="g-experience">Experience</h2>
-<div class="gl panel">${ME.xp.map(x=>`<div class="job"><div class="when">${esc(x.y)}${x.w?`<small>${esc(x.w)}</small>`:""}</div><div><h3>${esc(x.t)}</h3><p>${esc(x.c)}</p></div><ul>${x.b.map(b=>`<li>${esc(b)}</li>`).join("")}</ul></div>`).join("")}</div>
+<div class="gl panel" id="g-experience"><h2>Experience</h2>${ME.xp.map(x=>`<div class="job"><div class="when">${esc(x.y)}${x.w?`<small>${esc(x.w)}</small>`:""}</div><div><h3>${esc(x.t)}</h3><p>${esc(x.c)}</p></div><ul>${x.b.map(b=>`<li>${esc(b)}</li>`).join("")}</ul></div>`).join("")}</div>
 <div class="two"><div class="gl" id="g-skills"><h2>Skills</h2>${ME.skills.map(([k,v])=>`<div class="sk"><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join("")}<div class="sk"><b>Education</b><span>${esc(ME.edu)}</span></div></div>
 <div class="gl" id="g-writing"><h2>Blog</h2><ul class="posts">${ME.posts.map(p=>`<li><a href="${esc(p.u)}">${esc(p.t)}</a><time>${esc(p.d)}</time></li>`).join("")}</ul><p class="more"><a class="back" href="/posts/">All posts →</a><a class="back" href="/tags/">Browse by tag</a></p></div></div>
 <div class="gl contact" id="g-contact"><h2>Get in touch</h2><ul class="pills"><li><button type="button" class="mailme"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Email me</span></button></li>${ME.links.map(x=>`<li>${ilink(x)}</li>`).join("")}</ul></div>`;
@@ -170,11 +169,9 @@ function setupGlass(){
     return Math.max(0,Math.min(se.scrollHeight-innerHeight,y-pad))};
   // menu jump: once the scroll settles, make the target section glow
   const glowEls=id=>{const t=document.getElementById(id);if(!t)return[];
-    if(t.tagName==="H2"){const n=t.nextElementSibling;return[t,...(n&&n.classList.contains("grid")?[...n.children]:n?[n]:[])]}return[t]};
+    const n=t.nextElementSibling;return[t,...(n&&n.classList.contains("grid")?n.children:[])]};
   // panels get a separate glow layer, so their own shadows are never touched and the fade ends cleanly
   const flash=id=>glowEls(id).forEach((el,i)=>{const d=Math.min(i,6)*.06+"s";
-    if(el.tagName==="H2"){el.classList.remove("glow");void el.offsetWidth;el.style.animationDelay=d;el.classList.add("glow");
-      el.addEventListener("animationend",()=>{el.classList.remove("glow");el.style.animationDelay=""},{once:true});return}
     el.querySelectorAll(":scope>.glowfx").forEach(g=>g.remove());
     const g=document.createElement("span");g.className="glowfx";g.setAttribute("aria-hidden","true");g.style.animationDelay=d;
     g.addEventListener("animationend",()=>g.remove(),{once:true});el.appendChild(g)});
@@ -205,6 +202,10 @@ function setupGlass(){
   if(/^#g-/.test(location.hash)){const id=location.hash.slice(1),t=document.getElementById(id);
     if(t){for(const c of vg.querySelector(".w").children){reveal(c);if(c.contains(t))break} // no fade-in offset above the target, so every jump lands in the same place
       requestAnimationFrame(()=>{scrollTo({top:jumpDest(id),behavior:"instant"});setTimeout(()=>flash(id),250)})}}
+  // hidden constellation: joins up while the pointer is near it
+  const con=vg.querySelector(".dacon");
+  if(con){let r=null;addEventListener("resize",()=>{r=null});
+    addEventListener("pointermove",e=>{r=r||con.getBoundingClientRect();con.classList.toggle("on",r.width>0&&e.pointerType!=="touch"&&Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)<r.width/2+45)},{passive:true})}
   // cards: a soft highlight that follows the pointer
   vg.querySelectorAll(".card").forEach(c=>c.addEventListener("pointermove",e=>{const r=c.getBoundingClientRect();c.style.setProperty("--mx",(e.clientX-r.left)+"px");c.style.setProperty("--my",(e.clientY-r.top)+"px")}));
   // scroll reveal (skipped for reduced motion; content is visible without JS)

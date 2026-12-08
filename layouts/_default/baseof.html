@@ -5,7 +5,9 @@
 </head>
 <body>
 <div class="v-glass" data-bg="aurora" id="top">
-<div class="bgfx" id="g-bgfx" aria-hidden="true"><i></i><i></i><i></i><i></i><b class="land"></b></div>
+<script>/* sky colours follow the visitor's clock; preview with ?sky=late, dawn, dusk or day */
+(function(){var h=new Date().getHours(),q=(location.search.match(/[?&]sky=(late|dawn|dusk|day)\b/)||[])[1];document.getElementById("top").dataset.sky=q||(h>=23||h<5?"late":h<8?"dawn":h>=17&&h<21?"dusk":"day")})()</script>
+<div class="bgfx" id="g-bgfx" aria-hidden="true"><i></i><i></i><i></i><i></i><b class="land"></b>{{ partial "constellation.html" . }}</div>
 {{ partial "nav.html" . }}
 {{ block "main" . }}{{ end }}
 {{ partial "footer.html" . }}
