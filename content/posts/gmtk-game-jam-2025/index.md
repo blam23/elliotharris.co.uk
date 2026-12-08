@@ -21,11 +21,9 @@ Same team, same roles as the [previous GMTK jam](../gmtk-game-jam-2024/): progra
 ## Theme & Ideas
 The theme for GMTK 2025 was 'Loop'.
 
-We did the same thing as last year, throwing everything into a shared spreadsheet. The left column is whole game ideas, the right is mechanics, and the coloured squares are each of us marking the ones we liked:
+We did the same thing as last year, throwing everything into a shared spreadsheet: whole game ideas in one column, mechanics in another, and each of us marking the ones we liked. Some highlights that didn't make it: Rollercoaster Tycoon 4, a game about tying shoelaces, the water cycle, Sally Port the archer who fires through a 3 pixel wide loophole, Beyblade ballerinas who die if they stop spinning, and (for reasons I can no longer explain) pasta.
 
-![Our ideas spreadsheet for the theme Loop](ideas.webp "The ideas board. Yes, 'Pasta' made the list.")
-
-Some highlights that didn't make it: Rollercoaster Tycoon 4, a game about tying shoelaces, Sally Port the archer who fires through a 3 pixel wide loophole, and Beyblade ballerinas who die if they stop spinning.
+On the mechanics side we had loopholes, trains, orbits, portals, reincarnation, a radar that loops around and pings things, and a ghost of your previous run doing things alongside you.
 
 The ideas that kept getting votes were roguelikes, Groundhog Day, being "out of the loop", and time loops where your choices carry into the next loop. These eventually mashed together into the note at the bottom of the sheet: you find an alien artifact that Groundhog Days you, you run into Area 51, and you collect alien stuff you get to keep between loops so you can push further each time. The working title is also the pun: you're the only one *in the loop* about the aliens.
 
