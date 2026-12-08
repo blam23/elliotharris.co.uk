@@ -90,7 +90,7 @@ function buildFilter(el){
   const f=document.createElementNS(svgNS,"filter");
   for(const[a,v]of Object.entries({id,x:0,y:0,width:W,height:H,filterUnits:"userSpaceOnUse","color-interpolation-filters":"sRGB"}))f.setAttribute(a,v);
   f.innerHTML=`<feImage href="${dispMap(W,H,r,bz)}" x="0" y="0" width="${W}" height="${H}" preserveAspectRatio="none" result="map"/>
-<feGaussianBlur in="SourceGraphic" stdDeviation="3.5" result="bl"/>
+<feGaussianBlur in="SourceGraphic" stdDeviation="${parseFloat(cs.getPropertyValue("--refr-blur"))||3.5}" result="bl"/>
 <feDisplacementMap in="bl" in2="map" scale="${S}" xChannelSelector="R" yChannelSelector="G" result="rgb"/>
 <feColorMatrix in="rgb" type="saturate" values="1.7"/>`;
   if(el._fx)el._fx.f.remove();fxHost.appendChild(f);el._fx={W,H,f};
