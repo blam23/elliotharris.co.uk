@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><title>QuickVolumeBar logo</title>
+<g fill="#17161d"><path d="M70 206Q70 196 80 196H156L246 126Q262 116 262 136V376Q262 396 246 386L156 316H80Q70 316 70 306Z" stroke="#17161d" stroke-width="16" stroke-linejoin="round"/>
+<rect x="300" y="221" width="36" height="70" rx="18"/><rect x="360" y="181" width="36" height="150" rx="18"/>
+<rect x="420" y="141" width="36" height="230" rx="18" fill="none" stroke="#17161d" stroke-width="14"/></g></svg>

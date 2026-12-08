@@ -1,0 +1,7 @@
+{{ define "main" }}
+{{ $posts := slice }}{{ range first 5 (where .Site.RegularPages "Section" "posts") }}{{ $posts = $posts | append (dict "t" .Title "d" (.Date.Format "Jan 2006") "u" .RelPermalink) }}{{ end }}
+<script type="application/json" id="posts-data">{{ $posts | jsonify | safeJS }}</script>
+<main class="w" id="g-w" data-home>
+<noscript><section class="gl"><h1>{{ .Site.Title }}</h1><p>Software engineer: systems, backend and security. This page needs JavaScript for its project list; the <a href="{{ "/posts/" | relURL }}">blog</a> works without it.</p></section></noscript>
+</main>
+{{ end }}

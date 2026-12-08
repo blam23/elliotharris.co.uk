@@ -1,0 +1,21 @@
+{{ define "main" }}
+<main class="w" id="g-w">
+<article class="gl post">
+<header>
+  <a class="back" href="{{ "/posts/" | relURL }}">← All posts</a>
+  <h1>{{ .Title }}</h1>
+  <div class="pmeta">
+    <span>{{ .Date.Format "2 January 2006" }}</span><span>{{ .ReadingTime }} min read</span>
+    {{ with .Params.tags }}<ul class="ptags">{{ range . }}<li><a href="{{ (printf "/tags/%s/" (. | urlize)) | relURL }}">{{ . }}</a></li>{{ end }}</ul>{{ end }}
+  </div>
+</header>
+<div class="prose">{{ .Content }}</div>
+</article>
+{{ if or .PrevInSection .NextInSection }}
+<nav class="pnav" aria-label="More posts">
+  {{ with .PrevInSection }}<a class="gl" href="{{ .RelPermalink }}"><small>← Older</small><b>{{ .Title }}</b></a>{{ end }}
+  {{ with .NextInSection }}<a class="gl nx" href="{{ .RelPermalink }}"><small>Newer →</small><b>{{ .Title }}</b></a>{{ end }}
+</nav>
+{{ end }}
+</main>
+{{ end }}
