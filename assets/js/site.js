@@ -109,22 +109,50 @@ function mozGlass(el){
   el._mz={layer,sync};sync();
   return()=>{removeEventListener("scroll",tick);removeEventListener("resize",tick);cancelAnimationFrame(q)};
 }
+/* ---- pre-blurred panel backgrounds ----
+   Draws the static aurora at 1/8 size, then applies what backdrop-filter:blur(26px) saturate(180%) plus the panel tint would,
+   once per window size. Every panel gets a small copy, which the GPU scales up. */
+function frostPixels(bg,land){
+  const K=8,SIG=26/K,SAT=1.8,TINT=[20,22,38],TA=.64;
+  const W=bg.clientWidth,H=bg.clientHeight,w=Math.ceil(W/K),h=Math.ceil(H/K);if(!w||!h)return null;
+  const cols=e=>getComputedStyle(e).backgroundImage.match(/rgba?\([^)]+\)/g)||[];
+  const c=document.createElement("canvas");c.width=w;c.height=h;const g=c.getContext("2d",{willReadFrequently:true});
+  const base=cols(bg),lg=g.createLinearGradient(0,0,0,H/K);[0,.55,1].forEach((p,i)=>lg.addColorStop(p,base[i]));
+  g.fillStyle=lg;g.fillRect(0,0,w,h);
+  for(const e of bg.querySelectorAll("i")){const cs=getComputedStyle(e),m=new DOMMatrix(cs.transform),a=e.offsetWidth/2,b=e.offsetHeight/2,[c0,c1]=cols(e);
+    const rg=g.createRadialGradient(0,0,0,0,0,1);rg.addColorStop(0,c0);rg.addColorStop(.55,c1);rg.addColorStop(1,c1.replace(/[\d.]+\)$/,"0)"));
+    g.setTransform(1/K,0,0,1/K,0,0);g.translate(e.offsetLeft+a,e.offsetTop+b);g.transform(m.a,m.b,m.c,m.d,m.e,m.f);g.scale(a,b);
+    g.globalAlpha=+cs.opacity;g.fillStyle=rg;g.beginPath();g.arc(0,0,1,0,7);g.fill()}
+  // the landscape: same centred, repeating tile as .land in the CSS
+  const le=bg.querySelector(".land");
+  if(le&&land&&land.naturalWidth){const lh=le.offsetHeight,tw=lh*land.naturalWidth/land.naturalHeight;g.setTransform(1/K,0,0,1/K,0,0);g.globalAlpha=1;
+    let x=(W-tw)/2;while(x>0)x-=tw;for(;x<W;x+=tw)g.drawImage(land,x,H-lh,tw,lh)}
+  const im=g.getImageData(0,0,w,h),d=im.data,R=Math.ceil(SIG*3),k=[];let sum=0;
+  for(let i=-R;i<=R;i++){const v=Math.exp(-i*i/(2*SIG*SIG));k.push(v);sum+=v}
+  const pass=(src,n,step,lines,lstep)=>{const out=new Float32Array(src.length);
+    for(let l=0;l<lines;l++)for(let x=0;x<n;x++){let r=0,gr=0,b=0;
+      for(let i=-R;i<=R;i++){const q=(l*lstep+Math.min(n-1,Math.max(0,x+i))*step)*4,v=k[i+R];r+=src[q]*v;gr+=src[q+1]*v;b+=src[q+2]*v}
+      const o=(l*lstep+x*step)*4;out[o]=r/sum;out[o+1]=gr/sum;out[o+2]=b/sum}
+    return out};
+  const f=pass(pass(d,w,1,h,w),h,w,w,1);
+  for(let o=0;o<d.length;o+=4){const L=.213*f[o]+.715*f[o+1]+.072*f[o+2];
+    for(let i=0;i<3;i++)d[o+i]=Math.min(255,Math.max(0,L+(f[o+i]-L)*SAT))*(1-TA)+TINT[i]*TA}
+  return{im,w,h,K};
+}
+function frost(vg){
+  const bg=document.getElementById("g-bgfx");if(!bg||!("ResizeObserver" in window))return;
+  const cs=[...vg.querySelectorAll(".gl:not(.bar,.menu)")].map(p=>{const s=document.createElement(p.tagName==="UL"||p.tagName==="OL"?"li":"span"),c=document.createElement("canvas");
+    s.className="frost";s.setAttribute("aria-hidden","true");s.appendChild(c);p.appendChild(s);return c});
+  if(!cs.length)return;
+  const land=new Image(),draw=()=>{const px=frostPixels(bg,land);if(!px)return;
+    for(const c of cs){c.width=px.w;c.height=px.h;c.style.width=px.w*px.K+"px";c.style.height=px.h*px.K+"px";c.getContext("2d",{alpha:false}).putImageData(px.im,0,0)}};
+  const le=bg.querySelector(".land"),u=le&&getComputedStyle(le).backgroundImage.match(/url\("?([^")]+)/);
+  if(u){land.onload=draw;land.src=u[1]}
+  new ResizeObserver(draw).observe(bg);
+}
 function setupGlass(){
   const vg=document.querySelector(".v-glass");
   const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  // low-power: start still on devices that look weak, then step down further if frames drop
-  const nav_=navigator,hints=(nav_.hardwareConcurrency&&nav_.hardwareConcurrency<4)||(nav_.deviceMemory&&nav_.deviceMemory<=2)||(nav_.connection&&nav_.connection.saveData);
-  let step=0;const STEPS=["still","lowfx"];
-  const down=()=>{if(step<STEPS.length)vg.classList.add(STEPS[step++])};
-  if(rm||hints)down();
-  let frames=0,bad=0,t0=0,warm=performance.now()+1500;
-  const watch=t=>{if(!vg.isConnected||step>=STEPS.length)return;
-    if(document.visibilityState!=="visible"||t<warm){t0=0;requestAnimationFrame(watch);return}
-    if(!t0){t0=t;frames=0}
-    frames++;
-    if(t-t0>=2000){const fps=frames*1000/(t-t0);if(fps<45){if(++bad>=2){down();bad=0;warm=t+1500}}else bad=0;t0=0}
-    requestAnimationFrame(watch)};
-  requestAnimationFrame(watch);
   // nav: a glass highlight that slides to whichever link is hovered or focused
   const nav=vg.querySelector(".bar nav"),blob=nav.querySelector(".blob");let lastX=null;
   const goTo=a=>{const x=a.offsetLeft,y=a.offsetTop;
@@ -170,16 +198,19 @@ function setupGlass(){
     document.addEventListener("click",e=>{if(!tb.contains(e.target))set(false)});
     addEventListener("keydown",e=>{if(e.key==="Escape"&&tb.classList.contains("open")){set(false);burger.focus()}});
     matchMedia("(min-width:641px)").addEventListener("change",()=>set(false))}
+  frost(vg);
+  // fade a section in; once its slide has finished, its panels can show the pre-blurred background
+  const reveal=el=>{el.classList.add("in");setTimeout(()=>el.classList.add("done"),1150)};
   // arriving from another page via a menu link: jump to the section and make it glow
   if(/^#g-/.test(location.hash)){const id=location.hash.slice(1),t=document.getElementById(id);
-    if(t){for(const c of vg.querySelector(".w").children){c.classList.add("in");if(c.contains(t))break} // no fade-in offset above the target, so every jump lands in the same place
+    if(t){for(const c of vg.querySelector(".w").children){reveal(c);if(c.contains(t))break} // no fade-in offset above the target, so every jump lands in the same place
       requestAnimationFrame(()=>{scrollTo({top:jumpDest(id),behavior:"instant"});setTimeout(()=>flash(id),250)})}}
   // cards: a soft highlight that follows the pointer
   vg.querySelectorAll(".card").forEach(c=>c.addEventListener("pointermove",e=>{const r=c.getBoundingClientRect();c.style.setProperty("--mx",(e.clientX-r.left)+"px");c.style.setProperty("--my",(e.clientY-r.top)+"px")}));
   // scroll reveal (skipped for reduced motion; content is visible without JS)
   if(!rm&&"IntersectionObserver" in window){vg.classList.add("rv");
     vg.querySelectorAll(".grid>.card").forEach((c,i)=>c.style.setProperty("--d",(i%3)*.08+"s"));
-    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px",threshold:0});
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){reveal(e.target);io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px",threshold:0});
     vg.querySelectorAll(".w>*").forEach(el=>io.observe(el));glassIO=io}
   if(!canRefract&&!canMozEl)return;
   const els=[...document.querySelectorAll(".v-glass .bar,.v-glass .menu")];let t=0;

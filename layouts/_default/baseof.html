@@ -5,11 +5,11 @@
 </head>
 <body>
 <div class="v-glass" data-bg="aurora" id="top">
-<div class="bgfx" id="g-bgfx" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="bgfx" id="g-bgfx" aria-hidden="true"><i></i><i></i><i></i><i></i><b class="land"></b></div>
 {{ partial "nav.html" . }}
 {{ block "main" . }}{{ end }}
 {{ partial "footer.html" . }}
 </div>
-<script src="{{ "js/site.js" | relURL }}"></script>
+{{ with resources.Get "js/site.js" | fingerprint }}<script src="{{ .RelPermalink }}"></script>{{ end }}
 </body>
 </html>
