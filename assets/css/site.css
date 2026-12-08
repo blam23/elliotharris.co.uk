@@ -77,7 +77,9 @@ a{color:inherit}
 .v-glass .card.big{grid-column:1/-1;flex-direction:row;gap:6px}
 .v-glass .card .im{aspect-ratio:63/50;border-radius:var(--r);overflow:hidden;position:relative;box-shadow:0 -1px 0 rgba(0,0,0,.35),0 1px 0 rgba(255,255,255,.16)}
 .v-glass .card.big .im{flex:1;aspect-ratio:auto;min-height:280px}
-.v-glass .card .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.v-glass .card .im img,.v-glass .card .im video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.v-glass .card .im video{opacity:0;transition:opacity .3s}
+.v-glass .card .im video.on{opacity:1}
 .v-glass .card .im.logo img{object-fit:contain;padding:18%;filter:drop-shadow(0 6px 8px rgba(0,0,0,.4)) drop-shadow(0 2px 2px rgba(0,0,0,.25))}
 .v-glass .card .tx{padding:14px 10px 8px;display:flex;flex-direction:column;gap:6px;flex:1}
 .v-glass .card.big .tx{flex:1.15;padding:18px 18px 12px}
