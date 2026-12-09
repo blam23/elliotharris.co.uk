@@ -52,7 +52,11 @@ a{color:inherit}
 .v-glass .gl>.frost.frost{display:block;position:absolute;inset:0;z-index:-1;margin:0;padding:0;border:0;pointer-events:none;clip-path:inset(.5px round calc(var(--r) - 1px));border-radius:calc(var(--r) - 1px);box-shadow:inherit;transition:opacity .4s}
 .v-glass .frost::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inherit;transition:background-color .35s}
 .v-glass .frost canvas{position:fixed;left:0;top:0;max-width:none;display:block}
-.v-glass.rv .w>:not(.done) .frost{opacity:0}
+/* until then it's out of layout too: under a transform the fixed canvas sits in the panel at full window size, adding a window's
+   worth of scrollable overflow below and to the right of every panel not yet revealed. Fades in when it comes back */
+.v-glass.rv .w>:not(.done) .frost{display:none}
+.v-glass.rv .w>.done .frost{animation:frostin .4s}
+@keyframes frostin{from{opacity:0}}
 .v-glass .bar,.v-glass .menu{-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%)}
 /* Firefox on Android (set in site.js): no live blur, so the bar and menu get a denser tint to keep text readable */
 .v-glass.lite .bar,.v-glass.lite .menu{-webkit-backdrop-filter:none;backdrop-filter:none;background:light-dark(rgba(244,246,252,.92),rgba(12,18,44,.9))}
