@@ -63,7 +63,9 @@ const renderHome=()=>`<section class="gl hero"><div class="av"><img src="/img/av
    Firefox: no SVG backdrop filters, so the bar gets a layer that paints live copies of the page and
    background with -moz-element(), and the same SVG filter runs on that layer as an ordinary CSS filter. */
 const canRefract=!!(navigator.userAgentData&&navigator.userAgentData.brands.some(b=>/Chrom/.test(b.brand)))&&CSS.supports("backdrop-filter","url(#x)");
-const canMozEl=!canRefract&&CSS.supports("background-image","-moz-element(#x)");
+/* Firefox on Android struggles with the glass: no refraction, live blur or pre-blurred panels there (.lite in the CSS) */
+const lite=/Android/.test(navigator.userAgent)&&/Firefox\//.test(navigator.userAgent);
+const canMozEl=!canRefract&&!lite&&CSS.supports("background-image","-moz-element(#x)");
 const svgNS="http://www.w3.org/2000/svg";
 const fxHost=document.createElementNS(svgNS,"svg");fxHost.setAttribute("width","0");fxHost.setAttribute("height","0");fxHost.setAttribute("aria-hidden","true");fxHost.style.position="absolute";document.body.appendChild(fxHost);
 function dispMap(W,H,r,bz){
@@ -151,6 +153,7 @@ function frost(vg){
 }
 function setupGlass(){
   const vg=document.querySelector(".v-glass");
+  if(lite)vg.classList.add("lite");
   const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
   // nav: a glass highlight that slides to whichever link is hovered or focused
   const nav=vg.querySelector(".bar nav"),blob=nav.querySelector(".blob");let lastX=null;
@@ -195,7 +198,7 @@ function setupGlass(){
     document.addEventListener("click",e=>{if(!tb.contains(e.target))set(false)});
     addEventListener("keydown",e=>{if(e.key==="Escape"&&tb.classList.contains("open")){set(false);burger.focus()}});
     matchMedia("(min-width:641px)").addEventListener("change",()=>set(false))}
-  frost(vg);
+  if(!lite)frost(vg);
   // fade a section in; once its slide has finished, its panels can show the pre-blurred background
   const reveal=el=>{el.classList.add("in");setTimeout(()=>el.classList.add("done"),1150)};
   // arriving from another page via a menu link: jump to the section and make it glow
