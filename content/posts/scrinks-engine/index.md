@@ -5,6 +5,8 @@ tags = ['gamedev', 'c++', 'lua']
 series = ['scrinks-dev']
 +++
 
+![Scrinks](cover.png)
+
 # Scrinks?
 
 [Scrinks](https://github.com/blam23/ScrinksEngine) is a *(toy, very wip)* game engine written in C++ and Lua. It's not meant to be anything more than a testbed for some of my crazier ideas, as well as a project to help myself learn more lower-level OpenGL, and maybe Vulkan in the future.

@@ -9,16 +9,16 @@ const ME={
   mail:[60,[89,47,38,56,55,43,14,12,6,9,235,250,208,251,247,211,201,157,217,174,230,186,189]], // obfuscated so the address never appears in the page source
   links:[["GitHub","https://github.com/blam23"],["LinkedIn","https://www.linkedin.com/in/elliotjamesharris"],["itch.io","https://blambear.itch.io"]],
   projects:[
-    {t:"DoubleAgent",k:"Security",y:"2026",logo:"/img/doubleagent-jade.svg",bg:"#10241c",feat:true,d:"A security scanner that finds AI agent instruction files (AGENTS.md, CLAUDE.md, .cursorrules, skills, hooks) and flags planted or tampered ones that could hijack coding agents.",pts:["Scores each file 0–100 from content rules, provenance and shadowing","Detects prompt injection, hidden text and credential exfiltration, mapped to MITRE ATLAS","CLI with SARIF output for CI, a VS Code extension, and reversible quarantine"],s:"Rust",l:[["Website","https://blam23.github.io/DoubleAgent/"],["Source","https://github.com/blam23/DoubleAgent"]]},
-    {t:"minimini",k:"Tool",y:"2026",logo:"/img/minimini.svg",bg:"#684b9b",feat:true,d:"A fast, LLM-free context compactor that shrinks coding agent conversation histories to a token target without calling a model.",pts:["Deterministic rules run in milliseconds, keeping the GPU free for your local model","Supports OpenAI-compatible chat and Pi AgentMessage[] formats, copying untouched messages byte-for-byte","Prefix-stable by default so llama.cpp prompt caches stay warm between turns"],s:"Rust",l:[["Website","https://blam23.github.io/minimini/"],["Source","https://github.com/blam23/minimini"]]},
+    {t:"DoubleAgent",k:"Security",y:"2026",logo:"/img/doubleagent-jade.svg",bg:"#10241c",feat:true,d:"A security scanner that finds AI agent instruction files (AGENTS.md, CLAUDE.md, .cursorrules, skills, hooks) and flags planted or tampered ones that could hijack coding agents.",pts:["Scores each file 0–100 from content rules, provenance and shadowing","Detects prompt injection, hidden text and credential exfiltration, mapped to MITRE ATLAS","CLI with SARIF output for CI, a VS Code extension, and reversible quarantine"],s:"Rust",l:[["Website","https://blam23.github.io/DoubleAgent/"],["Source","https://github.com/blam23/DoubleAgent"],["Write-up","/posts/doubleagent/"]]},
+    {t:"minimini",k:"Tool",y:"2026",logo:"/img/minimini.svg",bg:"#684b9b",feat:true,d:"A fast, LLM-free context compactor that shrinks coding agent conversation histories to a token target without calling a model.",pts:["Deterministic rules run in milliseconds, keeping the GPU free for your local model","Supports OpenAI-compatible chat and Pi AgentMessage[] formats, copying untouched messages byte-for-byte","Prefix-stable by default so llama.cpp prompt caches stay warm between turns"],s:"Rust",l:[["Website","https://blam23.github.io/minimini/"],["Source","https://github.com/blam23/minimini"],["Write-up","/posts/minimini/"]]},
     {t:"AxEng",k:"Engine",y:"2026",img:"/img/axeng-shot.webp",vid:"/vid/axeng.mp4",alt:"AxEng: a top-down factory-building game running on the engine, with machines lit up at night",d:"A game engine in C++ with Lua scripting, rendering through Dawn (WebGPU).",s:"C++ · Lua · WebGPU",l:[["Source","https://github.com/blam23/AxEng"]]},
     {t:"Broadside",k:"Game jam",y:"2026",img:"/img/broadside.webp",vid:"/vid/broadside.mp4",d:"Pirate-ship auto-battler where you fight other players’ uploaded builds. GMTK Game Jam 2026.",s:"Godot",l:[["Play","https://blambear.itch.io/broadside-gmtk-2026"],["Write-up","/posts/gmtk-game-jam-2026/"]]},
     {t:"Down the Rabbit Hole",k:"Game jam",y:"2026",img:"/img/rabbit-hole.webp",vid:"/vid/rabbit-hole.mp4",d:"Short minigames made with my niece to teach her game development. Brackeys Game Jam 2026.1.",s:"Godot",l:[["Play","https://blambear.itch.io/down-the-rabbit-hole"]]},
-    {t:"QuickVolumeBar",k:"Tool",y:"2026",logo:"/img/quickvolumebar.svg",bg:"#ff48b0",d:"Quickly change volume for Windows overall, or per application.",s:"C# · Windows",l:[["Source","https://github.com/blam23/QuickVolumeBar"]]},
     {t:"In The Loop (About Aliens)",k:"Game jam",y:"2025",img:"/img/in-the-loop.webp",vid:"/vid/in-the-loop.mp4",d:"Hand-drawn roguelike bullet hell. An alien keeps you in a time loop until you free it. GMTK Game Jam 2025.",s:"Godot",l:[["Play","https://blambear.itch.io/gmtk-2025"],["Write-up","/posts/gmtk-game-jam-2025/"]]},
     {t:"Murmurs of Awakening",k:"Game jam",y:"2024",img:"/img/murmurs.webp",vid:"/vid/murmurs.mp4",d:"Space roguelike: salvage enemy ship parts and bolt them onto your own. GMTK Game Jam 2024.",s:"Godot",l:[["Play","https://blambear.itch.io/murmurs-of-awakening"],["Write-up","/posts/gmtk-game-jam-2024/"]]},
     {t:"Cookie Factory",k:"Game jam",y:"2023",img:"/img/cookie-factory.webp",vid:"/vid/cookie-factory.mp4",d:"A rhythm clicker that reverses the idle game: you do all the work. GMTK Game Jam 2023.",s:"Unity · C#",l:[["Download","https://blambear.itch.io/cookie-factory"],["Write-up","/posts/gmtk-game-jam-2023/"]]},
-    {t:"Janus",k:"Tool",y:"2018",logo:"/img/janus.svg",bg:"#0068a8",d:"A simple one-way directory synchronisation tool.",s:"C#",l:[["Source","https://github.com/blam23/Janus"]]}
+    {t:"QuickVolumeBar",k:"Tool",y:"2020",logo:"/img/quickvolumebar.svg",bg:"#ff48b0",d:"Quickly change volume for Windows overall, or per application.",s:"C# · Windows",l:[["Source","https://github.com/blam23/QuickVolumeBar"],["Write-up","/posts/quickvolumebar/"]]},
+    {t:"Janus",k:"Tool",y:"2016",logo:"/img/janus.svg",bg:"#0068a8",d:"A simple one-way directory synchronisation tool.",s:"C#",l:[["Source","https://github.com/blam23/Janus"],["Write-up","/posts/janus/"]]} 
   ],
   xp:[
     {y:"2023 – now",t:"AI training contractor",c:"DataAnnotation",b:["Train, compare and red-team large language models for accuracy, helpfulness and safety"]},
@@ -207,9 +207,45 @@ function setupGlass(){
     if(t){for(const c of vg.querySelector(".w").children){reveal(c);if(c.contains(t))break} // no fade-in offset above the target, so every jump lands in the same place
       requestAnimationFrame(()=>{scrollTo({top:jumpDest(id),behavior:"instant"});setTimeout(()=>flash(id),250)})}}
   // hidden constellation: joins up while the pointer is near it
-  const con=vg.querySelector(".dacon");
-  if(con){let r=null;addEventListener("resize",()=>{r=null});
-    addEventListener("pointermove",e=>{r=r||con.getBoundingClientRect();con.classList.toggle("on",r.width>0&&e.pointerType!=="touch"&&Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)<r.width/2+45)},{passive:true})}
+  const cons=[...vg.querySelectorAll(".dacon")];let rs=cons.map(()=>null);
+  if(cons.length){addEventListener("resize",()=>{rs=cons.map(()=>null)});
+    addEventListener("pointermove",e=>{if(e.pointerType==="touch")return;cons.forEach((con,i)=>{const r=rs[i]=rs[i]||con.getBoundingClientRect();con.classList.toggle("on",r.width>0&&Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)<r.width/2+45)})},{passive:true})}
+  /* ---- easter eggs ---- */
+  const toast=(msg,ms=3200)=>{const t=document.createElement("div");t.className="eeg";t.setAttribute("role","status");t.textContent=msg;document.body.appendChild(t);
+    requestAnimationFrame(()=>t.classList.add("on"));setTimeout(()=>{t.classList.remove("on");setTimeout(()=>t.remove(),400)},ms)};
+  // konami code: flips the sky to a secret palette for 20s, or until the code is entered again
+  const KC=["arrowup","arrowup","arrowdown","arrowdown","arrowleft","arrowright","arrowleft","arrowright","b","a"];let ki=0,skyT=0;
+  const secretSky=()=>{vg.classList.toggle("secret");clearTimeout(skyT);
+    if(vg.classList.contains("secret")){skyT=setTimeout(()=>{vg.classList.remove("secret");toast("Sky restored")},20000);toast("Secret sky unlocked: Gloop's night garden — enter the code again to end it early")}
+    else toast("Sky restored")};
+  addEventListener("keydown",e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key.toLowerCase();
+    ki=k===KC[ki]?ki+1:k===KC[0]?1:0;if(ki===KC.length){ki=0;secretSky()}});
+  // a shooting star across the sky; skipped for reduced motion
+  const shoot=()=>{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+    const s=document.createElement("div");s.className="shoot";s.setAttribute("aria-hidden","true");s.style.top=8+Math.random()*48+"vh";
+    document.body.appendChild(s);s.addEventListener("animationend",()=>s.remove())};
+  // triple-clicking the DoubleAgent constellation runs a mock scan of the page
+  const da=cons[0];
+  const hack=()=>{let fx=document.getElementById("eeg-hack"),lg=document.getElementById("eeg-log");
+    if(!fx){fx=document.createElement("div");fx.id="eeg-hack";fx.className="hackfx";fx.setAttribute("aria-hidden","true");
+      lg=document.createElement("div");lg.id="eeg-log";lg.className="hacklog";lg.setAttribute("aria-hidden","true");document.body.append(fx,lg)}
+    fx.classList.add("on");lg.classList.add("on");lg.textContent="";
+    const lines=["$ doubleagent --scan .","AGENTS.md ........ ok","CLAUDE.md ........ ok",".cursorrules ..... shadowed by ../hooks/setup.md","prompt injection . MITRE ATLAS AML.T0051","verdict: 1 planted directive -> quarantined"];
+    let i=0;const iv=setInterval(()=>{if(i>=lines.length){clearInterval(iv);setTimeout(()=>{fx.classList.remove("on");lg.classList.remove("on")},1100);return}
+      const d=document.createElement("div");d.textContent=lines[i++];lg.appendChild(d)},430)};
+  // typing "gloop": a blessing from the 2025 jam's alien
+  const bless=()=>{let b=document.getElementById("eeg-bless");
+    if(!b){b=document.createElement("div");b.id="eeg-bless";b.className="bless";b.setAttribute("aria-hidden","true");b.innerHTML="<b>Gloop's Major Blessing</b>";document.body.appendChild(b)}
+    b.classList.add("on");clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove("on"),3800)};
+  let gt="";
+  addEventListener("keydown",e=>{if(e.metaKey||e.ctrlKey||e.altKey||e.target.matches("input,textarea,[contenteditable]"))return;
+    gt=(gt+e.key.toLowerCase()).slice(-5);if(gt==="gloop"){gt="";bless()}});
+  // triple-clicks: near the DoubleAgent logo it runs the scan, anywhere else on empty sky it launches a shooting star
+  let cc=0,ct=0;
+  addEventListener("click",e=>{if(e.target.closest("a,button,input,.card,.bar,.topbar"))return;
+    const near=da&&(()=>{const r=da.getBoundingClientRect();return r.width>0&&Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)<r.width/2+45})();
+    cc++;clearTimeout(ct);ct=setTimeout(()=>cc=0,650);
+    if(cc===3){cc=0;near?hack():shoot()}});
   // game cards: play a short silent clip over the still while hovered or focused; nothing downloads until then
   if(!rm&&!(navigator.connection&&navigator.connection.saveData))vg.querySelectorAll(".card").forEach(card=>{
     const im=card.querySelector("[data-vid]");if(!im)return;let v=null,wait=0,hov=false,foc=false;
