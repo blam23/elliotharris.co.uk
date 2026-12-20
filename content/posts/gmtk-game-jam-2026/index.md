@@ -1,7 +1,7 @@
 +++
 title = 'GameJam Retrospective - GMTK 2026'
 date = 2026-08-16T18:00:00Z
-description = 'Broadside, our GMTK 2026 entry: a pirate-ship auto-battler where you fight other players’ uploaded builds.'
+description = "Broadside, our GMTK 2026 entry: a pirate-ship auto-battler where you fight other players' uploaded builds."
 tags = ['gamedev', 'godot', 'game-jam']
 series = ['gamejam']
 +++
@@ -22,10 +22,10 @@ Same team, same roles: programming by me, art by John (NeonNewt), and music by J
 The theme for GMTK 2026 was 'Count Down'.
 
 As usual we threw everything into a big list. Some of my favourites that didn't make it:
- - **Time Tower:** an auto-battler where you fight the clock itself, with different clocks as bosses
- - **Hot Potato Tennis:** fight bosses with different trickshots, and make sure the exploding ball isn't on your side when it goes off
- - **Rocket Go Up Incremental:** the rocket gets higher, you upgrade the rocket, big number
- - **Dave the Diver, but oxygen is the countdown:** go deeper, get more oxygen, go deeper still
+ - Time Tower: an auto-battler where you fight the clock itself, with different clocks as bosses
+ - Hot Potato Tennis: fight bosses with different trickshots, and make sure the exploding ball isn't on your side when it goes off
+ - Rocket Go Up Incremental: the rocket gets higher, you upgrade the rocket, big number
+ - Dave the Diver, but oxygen is the countdown: go deeper, get more oxygen, go deeper still
  - Waiting for your mum to pick you up after swimming (a classic countdown)
 
 At the bottom of the list was a note that just said "Pirate ships", with four bullet points underneath: every 10 seconds the ships meet and attack, you make a build à la Oaken Tower, top-down fights, 1280x720. That's pretty much the game we made!
@@ -44,13 +44,13 @@ You start with 5 lives and 200 health, and the run is a race to 6 wins before yo
 
 ## Keywords
 Items interact through a small set of keywords:
- - **BROADSIDE:** when the two ships meet (and also the name of the game, yipee!)
- - **SHIELD:** protects your ship. Damage comes off the shield before the ship's health.
- - **BURN:** damage over time, ticking every second after it's applied. Burn damage ignores shield.
- - **CHARGE:** instantly reduces an item's current cooldown. If the cooldown goes negative, the item keeps activating until it's positive again.
- - **HOLD:** the opposite of charge. It adds to an item's cooldown, delaying its next activation.
- - **MULTISHOT:** the item activates multiple times on broadside.
- - **SELL VALUE:** by default half an item's cost, but some items raise or lower their own or other items' sell value (try to find the cursed doubloon!)
+ - `BROADSIDE`: when the two ships meet (and also the name of the game, yipee!)
+ - `SHIELD`: protects your ship. Damage comes off the shield before the ship's health.
+ - `BURN`: damage over time, ticking every second after it's applied. Burn damage ignores shield.
+ - `CHARGE`: instantly reduces an item's current cooldown. If the cooldown goes negative, the item keeps activating until it's positive again.
+ - `HOLD`: the opposite of charge. It adds to an item's cooldown, delaying its next activation.
+ - `MULTISHOT`: the item activates multiple times on broadside.
+ - `SELL VALUE`: by default half an item's cost, but some items raise or lower their own or other items' sell value (try to find the cursed doubloon!)
 
 ## A data-driven item system
 The part I'm proudest of is the item system. Every item is a JSON file, which made it really quick to add new items and tweak numbers without touching any code. Here's the Flame Cannonball (trimmed slightly):
@@ -84,7 +84,7 @@ Each attribute has four values, one for each quality tier, and `Multicast` is wh
 }
 ```
 
-The triggers, actions and auras are where the real code lives, and they're deliberately tiny GDScript classes:
+The triggers, actions and auras are where the real code lives, and they're kept as tiny GDScript classes:
 
 ```gdscript
 class_name OnBroadsideTrigger extends BaseTrigger
@@ -164,7 +164,7 @@ static func create(id : int) -> BaseTrigger:
 	return null
 ```
 
-The names also go into a SQLite database (using [Godot-Sqlite](https://github.com/2shady4u/godot-sqlite)), so when the effects are imported their `"trigger"` and `"action"` strings are resolved to those ids up front, rather than doing string lookups mid-battle. The same tool generates real GDScript enums for tags and attributes, along with a parse function for each so the JSON strings map straight onto them:
+The names also go into a SQLite database (using [Godot-Sqlite](https://github.com/2shady4u/godot-sqlite)), so when the effects are imported their `"trigger"` and `"action"` strings are resolved to those ids up front instead of doing string lookups mid-battle. The same tool generates real GDScript enums for tags and attributes, along with a parse function for each so the JSON strings map straight onto them:
 
 ```gdscript
 static func parse_tags(s : String) -> Tag:

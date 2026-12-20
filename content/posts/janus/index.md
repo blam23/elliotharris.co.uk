@@ -10,29 +10,27 @@ tags = ['windows', 'c#']
 
 > A simple program to facilitate one-way synchronisation of directories. Give it a source and a target, and the target becomes a copy: new files copied across, removed files deleted there too.
 
-# The problem
+## Motivation
 
-I wanted a directory mirror, not a sync engine. Back up to a USB drive, copy build output to a VM, keep a folder of exports in step with where it came from — one direction, no merge conflicts, no three-way state machines, no cloud. The tools that do one-way mirroring are either heavyweight (with a GUI the size of the directory tree it's syncing) or a command-line tool you configure once and forget. I wanted something that just sits there and keeps the target honest.
+I just wanted a directory mirror. Something to back up to a USB drive, copy build output to a VM, or keep a folder of exports up to date in one direction without merge conflicts, state machines, or cloud accounts. Most tools I found were either heavyweight apps with way too much UI, or command-line scripts you set up once and forget about. I wanted something lightweight that runs in the background and keeps the target directory matching the source.
 
-So I wrote Janus.
+## Features
 
-# What it does
+You pick a source folder and a target folder, and Janus copies over any new files and removes anything from the target that no longer exists in the source. It recurses through subfolders by default since it's meant to mirror the whole tree.
 
-You point Janus at a source directory and a target directory, and it copies any new files from the source to the target and deletes files from the target that have been removed from the source. Recursion is on by default — it's a mirror, not a one-level copy.
+Right now it's pretty minimal:
 
-The current version is deliberately small:
+- Copy and delete mirroring with a retry on failure (USB drives and network shares fail in weird ways, and a half-copied backup isn't much use).
+- Saved jobs that reload automatically, so whatever mirror you configured stays there after a restart.
+- A tray icon so it can sit out of the way in the background.
+- Basic include/exclude filtering, planned next so you can skip files you don't care about.
 
-- **Copy and delete mirroring**, with a retry on failure, because USB drives and network shares fail in interesting ways and a half-copied backup is worse than a late one.
-- **Saved jobs** — jobs are stored and reloaded, so the mirror you set up on Monday is still there on Tuesday without you touching it.
-- **A tray icon**, because the whole point is that it runs in the background and you forget about it.
-- **Basic filtering**, arriving shortly: include/exclude patterns so the mirror only carries what you care about.
+Under the hood, a `FileSystemWatcher` on the source folder feeds a queue of copy and delete operations. Job settings sit in a small local store, and I've been adding unit tests as I go (the delete logic is especially easy to get subtly wrong, and I'd rather catch that in a test than lose a file).
 
-Under the hood it's a `FileSystemWatcher` on the source folder driving a queue of copy and delete operations, with a small data store behind the job settings and a growing pile of unit tests — the delete logic in particular is easy to get subtly wrong, and I'd rather find out in a test than in a lost file.
+## Why keep it small
 
-# Why bother
+Most sync tools I looked at either tried to replace Dropbox or were quick scripts I didn't really trust with folders I cared about. Janus just handles the boring part: move files from A to B and clean up the ones that shouldn't be at B anymore. Maybe it'll get scheduling or notifications later, though I'd like the core mirroring to stay simple.
 
-The sync tools I looked at either wanted to be a Dropbox replacement or were one-off scripts I couldn't trust with a directory I cared about. Janus does the boring half: it moves files from A to B, deletes the ones that shouldn't be at B, and gets out of the way. If it ever grows into filtering schedules and notifications, fine — but the mirror itself should stay this simple.
+## Source
 
-# Try it
-
-It's on GitHub: [github.com/blam23/Janus](https://github.com/blam23/Janus) — C#, WPF, Windows, MIT. If you've ever wanted a directory to just *be* somewhere else, this is for you.
+It's on GitHub at [github.com/blam23/Janus](https://github.com/blam23/Janus) (C#, WPF, Windows, MIT).

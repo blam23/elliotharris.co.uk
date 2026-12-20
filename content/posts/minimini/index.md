@@ -8,24 +8,24 @@ tags = ['ai', 'rust', 'llm']
 
 ![minimini](cover.png)
 
-> Fast, LLM-free compaction of agent conversation histories. Give it a message list and a token target; it returns the same format, shrunk to fit, in milliseconds — and your GPU stays with the model.
+> Fast, LLM-free compaction of agent conversation histories. Give it a message list and a token target and it returns the same format, shrunk to fit in milliseconds, leaving your GPU free for the main model.
 
-# The problem
+## Background
 
-Long agent sessions eat context. Every tool call, every file read, every terminal dump piles onto the message list until you're back against the context ceiling, and the interesting decisions from an hour ago are competing with thousands of tokens of `ls` output.
+Long agent sessions eat context fast. Tool calls, file reads, and terminal dumps keep piling onto the message list until you hit the context ceiling, and the useful decisions from an hour ago end up fighting thousands of tokens of `ls` output.
 
-The usual answers all have problems when you're running a local model:
+When you're running a local model, the usual ways of dealing with this both have downsides:
 
-- **LLM summarisation** spends a second GPU-heavy call on every compaction, and the summary is exactly as lossy as the model writing it. Details you needed later — exact error strings, file paths, what command already failed — are the first things a summary drops.
-- **Naive truncation** (drop the oldest half) throws away tool calls whose results the model still needs, and it rewrites the front of the prompt constantly, so the llama.cpp prefix cache is worthless: every request re-processes everything.
+- **LLM summarisation** means another GPU-heavy call every time you compact, and you're stuck with whatever the summarising model decides to drop. Usually the first things to disappear are exact error strings, file paths, and which command already failed.
+- **Naive truncation** (just dropping the oldest half) cuts off tool calls whose results the model still needs. It also keeps rewriting the start of the prompt, which ruins the llama.cpp prefix cache so every request has to re-process everything.
 
-So I wrote minimini: compaction as a deterministic program, not a model call.
+I wrote minimini to do compaction with deterministic rules instead of calling another model.
 
-# What it does
+## How it works
 
-minimini is a CLI (with two Rust crates behind it) that takes an OpenAI-compatible chat message list — or a Pi `AgentMessage[]` — and a token target, and returns the same format, smaller. Unedited messages are copied byte-for-byte. No model calls, no telemetry, no network: it runs in single-digit milliseconds on a typical session.
+minimini is a CLI backed by two Rust crates. It takes an OpenAI-compatible chat message list (or a Pi `AgentMessage[]`) plus a token target, and outputs the same format made smaller. Messages it doesn't touch are copied byte-for-byte. There are no model calls, no telemetry, and no network access, and a typical session compacts in a few milliseconds.
 
-The reduction is a ladder of stages, least lossy first, oldest-first, stopping as soon as the target is met:
+It applies stages in order from least lossy to most lossy, oldest-first, stopping once it hits the target:
 
 | Stage | What it does |
 |---|---|
@@ -36,34 +36,34 @@ The reduction is a ladder of stages, least lossy first, oldest-first, stopping a
 | `truncate` | huge results become head + tail + error lines |
 | `drop_oldest` | remove whole old steps |
 
-The stages are grounded in the literature where it exists — observation masking (The Complexity Trap, SWE-agent), trajectory reduction (AgentDiet, TraceLite), amortized forgetting (OpenHands) — but the point of doing it with rules is that it's instant, reproducible, and cheap enough to run on every request.
+The stages are based on ideas from existing research where there is any, such as observation masking (The Complexity Trap, SWE-agent), trajectory reduction (AgentDiet, TraceLite), and amortized forgetting (OpenHands). Doing it with plain rules keeps it instant, reproducible, and cheap enough to run on every request.
 
-A few invariants matter more than the compression ratio:
+A few invariants ended up being more important than the raw compression ratio:
 
 - User and system messages are never edited, and a tool call never loses its result.
-- The most recent read of each file being worked on stays verbatim. Edit tools need exact text; masking the current file read made real edits fail.
-- Stubs point at the saved copy when the tool kept one ("read it with offset/limit or grep it, do not re-run the command"). Without this, a stub that just says "re-read the file" can send a local model into a loop re-reading the same giant file — I watched Gemma 4 do exactly that.
-- A deterministic note lists files read and modified, commands run, and how many shortened outputs had errors. Artifact tracking is what LLM summaries lose most often.
+- The most recent read of each file being worked on stays verbatim. Edit tools need exact text, and masking the current file read caused real edits to fail.
+- Stubs point at the saved copy when the tool kept one ("read it with offset/limit or grep it, do not re-run the command"). Without that, a stub saying "re-read the file" can send a local model into a loop re-reading the same huge file. I watched Gemma 4 do exactly that.
+- A deterministic note lists files read and modified, commands run, and how many shortened outputs had errors, since artifact tracking is usually what LLM summaries lose first.
 
-# Staying cache-friendly
+## Keeping the prompt cache happy
 
-The part I care about most for local inference is the default `stable` mode: the compacted prefix is **byte-identical between calls**. Compaction boundaries (a cutoff and a drop step) are reported on every call and passed back in on the next; they're reused while they fit, and when they must move, they jump to a low-water mark so they hold for a while. `--hold N` adds hysteresis so the boundaries don't shuffle on every request above the target.
+For local inference, the part I care about most is the default `stable` mode, which keeps the compacted prefix **byte-identical between calls**. Compaction boundaries (a cutoff and a drop step) are returned on every call and passed back in on the next. They get reused while they still fit, and when they have to move they jump to a low-water mark so they stay put for a while. `--hold N` adds hysteresis so the boundaries aren't shifting every single request once you're near the target.
 
-This matters because hybrid and recurrent models (Qwen3-Next/Qwen4-style Mamba hybrids, for instance) can only resume from context checkpoints: any change to earlier history recomputes nearly the whole prompt, wherever the change is. With minimini you compact rarely and deeply instead. Token estimates are calibrated against the server's own `usage.prompt_tokens` (median per-request error 1.9% on a real Qwen session, at about 50× the speed of exact tokenization).
+That helps a lot with hybrid and recurrent models (like Qwen3-Next/Qwen4-style Mamba hybrids), which can only resume from context checkpoints. Any edit earlier in the history forces nearly the whole prompt to be recomputed, so it's much better to compact rarely and deeply. Token estimates are calibrated against the server's own `usage.prompt_tokens` (1.9% median per-request error on a real Qwen session, at roughly 50× the speed of exact tokenization).
 
-Two small tools came out of needing to verify this:
+I also ended up writing two small scripts to verify this:
 
-- `tools/tune.mjs` measures a model against any OpenAI-compatible endpoint — calibrating tokens, probing how much of the prompt a cache actually recomputes after an edit, and checking the model can name its own tools' arguments — and writes a tuned TOML profile.
-- `tools/replay.mjs` replays recorded Pi sessions through the real extension under different settings and reports what the prompt cache would have paid. On two real Gemma 4 sessions (96 turns), the first settings re-processed 410k tokens; trigger/target hysteresis cut that to 348k, and a 64k window with trigger 0.85 / target 0.40 cut it to 99k.
+- `tools/tune.mjs` measures a model against any OpenAI-compatible endpoint (calibrating tokens, checking how much of the prompt gets recomputed after an edit, and checking the model can name its own tools' arguments) and writes out a tuned TOML profile.
+- `tools/replay.mjs` replays recorded Pi sessions through the real extension with different settings and reports what the prompt cache would have cost. On two real Gemma 4 sessions (96 turns), the initial settings re-processed 410k tokens. Trigger/target hysteresis brought that down to 348k, and a 64k window with trigger 0.85 / target 0.40 cut it to 99k.
 
-# Integrations
+## Integrations
 
-The main one is a [Pi](https://pi.dev) extension that hooks the per-request `context` event — your saved session is never changed, only what gets sent to the model. There's also an experimental Bionic/LM Studio plugin, and the CLI works with anything that can shell out: `minimini compact --target 24000 < request.json`.
+The main integration is a [Pi](https://pi.dev) extension that hooks the per-request `context` event, so your saved session stays untouched and only what gets sent to the model changes. There's also an experimental Bionic/LM Studio plugin, and the CLI works with anything that can shell out: `minimini compact --target 24000 < request.json`.
 
-Throughput is roughly 100–200 MB/s single-threaded, peak memory about 3× the input.
+Throughput sits around 100–200 MB/s single-threaded, with peak memory around 3× the input size.
 
-# Try it
+## Source & docs
 
-It's open source under MIT: [github.com/blam23/minimini](https://github.com/blam23/minimini), with docs at [blam23.github.io/minimini](https://blam23.github.io/minimini/). It's early — tested on synthetic sessions and real Pi sessions with a local Qwen model, and rough edges are expected. PRs welcome, especially profiles for other models.
+It's open source under MIT at [github.com/blam23/minimini](https://github.com/blam23/minimini), with docs at [blam23.github.io/minimini](https://blam23.github.io/minimini/). It's still early (tested on synthetic sessions and real Pi sessions with a local Qwen model), so expect some rough edges. PRs are welcome, especially profiles for other models.
 
-If you run coding agents against a local model and watch the context counter climb, it's a cheap way to keep the session going without giving a single token of your history to a summarising model.
+If you run coding agents locally and keep bumping into the context limit, this is a simple way to keep a session going without burning GPU time on a summarising model.

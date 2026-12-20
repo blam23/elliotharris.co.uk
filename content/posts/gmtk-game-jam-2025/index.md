@@ -35,7 +35,7 @@ The plan was also to have a twist, where you start off killing aliens, find out 
 
 It's a top-down, hand-drawn roguelike bullet hell made in Godot. You fight room by room through the facility, against the government agents keeping the alien locked up.
 
-The controls are deliberately small:
+The controls are pretty simple:
  - Move
  - Aim
  - Shoot
@@ -60,11 +60,14 @@ The power-ups were the other highlight. They stack and interact with each other,
 ![The player firing a spread of shots down a corridor at an agent](sniper.webp)
 
 ## What went wrong
-**Doorways.** Rooms are connected by doorways, and the player kept getting stuck on the edges of them. I ended up widening all of the doors and making the walls "bounce" the player off, so that clipping a corner nudges you through rather than stopping you dead. It still happens occasionally, but a lot less often.
+### Doorways
+Rooms are connected by doorways, and the player kept getting stuck on the edges of them. I ended up widening all of the doors and making the walls "bounce" the player off, so clipping a corner nudges you through instead of stopping you dead. It still happens occasionally, just a lot less often.
 
-**Balance.** The SMG was *at least* 10 times better than the shotgun. That's probably a function of it being the weapon I playtested with the most. In a weird way this added a difficulty selection by accident: pick the SMG for easy mode, anything else if you want a challenge. I ended up replying to several comments with "the SMG is OP, try that if you're struggling". I'd still much rather all of the weapons were fun to pick, and you then build around their characteristics.
+### Balance
+The SMG was *at least* 10 times better than the shotgun. That's probably a function of it being the weapon I playtested with the most. In a weird way this added a difficulty selection by accident: pick the SMG for easy mode, anything else if you want a challenge. I ended up replying to several comments with "the SMG is OP, try that if you're struggling". I'd still much rather all of the weapons were fun to pick, and you then build around their characteristics.
 
-**Scope.** We didn't have enough time to implement everything we wanted. The big casualty was permanent power-ups and progression between loops, which was a core part of the original idea (keeping alien stuff to push further each time) and got dropped entirely. The story also didn't get the time it needed to come across properly, so a few people were understandably confused about who they were fighting and why.
+### Scope
+We didn't have enough time to implement everything we wanted. The big casualty was permanent power-ups and progression between loops, which was a core part of the original idea (keeping alien stuff to push further each time) and got dropped entirely. The story also didn't get the time it needed to come across properly, so a few people were understandably confused about who they were fighting and why.
 
 ## Post-Jam Thoughts
 We came in at **#584 out of 9,513 entries for Enjoyment**, which I'm really pleased with. Our full results:
