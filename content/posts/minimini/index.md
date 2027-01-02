@@ -12,18 +12,18 @@ tags = ['ai', 'rust', 'llm']
 
 ## Background
 
-Long agent sessions eat context fast. Tool calls, file reads, and terminal dumps keep piling onto the message list until you hit the context ceiling, and the useful decisions from an hour ago end up fighting thousands of tokens of `ls` output.
+Long agent sessions eat context fast. Tool calls and terminal dumps keep piling onto the message list until you hit the context ceiling, and the useful decisions from an hour ago end up fighting thousands of tokens of `ls` output and old file reads.
 
 When you're running a local model, the usual ways of dealing with this both have downsides:
 
-- **LLM summarisation** means another GPU-heavy call every time you compact, and you're stuck with whatever the summarising model decides to drop. Usually the first things to disappear are exact error strings, file paths, and which command already failed.
+- **LLM summarisation** means another GPU-heavy call every time you compact, and you're stuck with whatever the summarising model decides to drop. Usually the first things to disappear are exact error strings and file paths, along with which command already failed.
 - **Naive truncation** (just dropping the oldest half) cuts off tool calls whose results the model still needs. It also keeps rewriting the start of the prompt, which ruins the llama.cpp prefix cache so every request has to re-process everything.
 
 I wrote minimini to do compaction with deterministic rules instead of calling another model.
 
 ## How it works
 
-minimini is a CLI backed by two Rust crates. It takes an OpenAI-compatible chat message list (or a Pi `AgentMessage[]`) plus a token target, and outputs the same format made smaller. Messages it doesn't touch are copied byte-for-byte. There are no model calls, no telemetry, and no network access, and a typical session compacts in a few milliseconds.
+minimini is a CLI backed by two Rust crates. It takes an OpenAI-compatible chat message list (or a Pi `AgentMessage[]`) plus a token target, and outputs the same format made smaller. Messages it doesn't touch are copied byte-for-byte. It runs offline with no model calls or telemetry, and a typical session compacts in a few milliseconds.
 
 It applies stages in order from least lossy to most lossy, oldest-first, stopping once it hits the target:
 
@@ -36,14 +36,14 @@ It applies stages in order from least lossy to most lossy, oldest-first, stoppin
 | `truncate` | huge results become head + tail + error lines |
 | `drop_oldest` | remove whole old steps |
 
-The stages are based on ideas from existing research where there is any, such as observation masking (The Complexity Trap, SWE-agent), trajectory reduction (AgentDiet, TraceLite), and amortized forgetting (OpenHands). Doing it with plain rules keeps it instant, reproducible, and cheap enough to run on every request.
+The stages are based on ideas from existing research where there is any, such as observation masking (The Complexity Trap, SWE-agent), trajectory reduction (AgentDiet, TraceLite), and amortized forgetting (OpenHands). Doing it with plain rules keeps compaction deterministic and fast enough to run on every request.
 
 A few invariants ended up being more important than the raw compression ratio:
 
 - User and system messages are never edited, and a tool call never loses its result.
 - The most recent read of each file being worked on stays verbatim. Edit tools need exact text, and masking the current file read caused real edits to fail.
 - Stubs point at the saved copy when the tool kept one ("read it with offset/limit or grep it, do not re-run the command"). Without that, a stub saying "re-read the file" can send a local model into a loop re-reading the same huge file. I watched Gemma 4 do exactly that.
-- A deterministic note lists files read and modified, commands run, and how many shortened outputs had errors, since artifact tracking is usually what LLM summaries lose first.
+- A deterministic note lists which files were read or modified, which commands ran, and how many shortened outputs had errors, since artifact tracking is usually what LLM summaries lose first.
 
 ## Keeping the prompt cache happy
 
