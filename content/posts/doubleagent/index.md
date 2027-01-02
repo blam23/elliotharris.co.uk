@@ -8,7 +8,7 @@ tags = ['security', 'rust', 'ai']
 
 ![DoubleAgent quarantine view](quarantine.png)
 
-> A security scanner that finds the instruction files your AI coding agent reads and flags any that have been planted, tampered with, or shadowed before your agent ever sees them.
+> A security scanner that finds the instruction files your AI coding agent reads and flags planted or tampered files (including nested overrides) before your agent ever sees them.
 
 ## Why I built it
 
@@ -20,11 +20,11 @@ I built DoubleAgent to scan those files and treat them as the attack surface the
 
 ## How it works
 
-DoubleAgent walks a folder looking for instruction-style files (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.cursorrules`, Copilot instructions, `.mcp.json`, `SKILL.md`, hooks, memory files, and a few others) and gives each one a score from 0 to 100 (`info` up to `critical`). The score combines three separate signals:
+DoubleAgent walks a folder looking for instruction-style files (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.cursorrules`, Copilot instructions, `.mcp.json`, `SKILL.md`, hooks, memory files, and a few others) and gives each one a score from 0 to 100 (`info` up to `critical`). The score combines three separate signals. Content looks at what the file actually says: static rules check for hidden Unicode, encoded payloads, typosquats, shell/RCE patterns, credential exfiltration, safety bypasses, and sketchy hooks, MCP configs, or referenced `@imports` and scripts, with a local ML classifier running alongside them.
 
-- **Content:** what the file actually says. Static rules look for hidden Unicode, encoded payloads, shell/RCE patterns, credential exfiltration, safety bypasses, sketchy hook or MCP configs, typosquats, and referenced `@imports` or scripts. A local ML classifier runs alongside the rules.
-- **Provenance:** where the file came from. Is it untracked or dirty in git? Was it downloaded (MOTW on Windows, quarantine flag on macOS)? Is it vendored, symlinked, or changing rapidly? Something that appeared in your working tree five minutes ago is more suspicious than a file your team committed a year ago.
-- **Shadowing:** whether it overrides something you already trust. A nested `AGENTS.md` that silently contradicts the repo-root one is an easy way for an attack to sneak in.
+Provenance looks at where the file came from: whether it's untracked or dirty in git, whether it was downloaded (MOTW on Windows, quarantine flag on macOS), or whether it was vendored or symlinked in or has been changing rapidly. Something that appeared in your working tree five minutes ago is more suspicious than a file your team committed a year ago.
+
+Shadowing checks whether a file overrides something you already trust. A nested `AGENTS.md` that silently contradicts the repo-root one is an easy way for an attack to sneak in.
 
 All three roll up into a single score, and every finding is printed out so `doubleagent explain AGENTS.md` shows the reasoning behind the number:
 
@@ -47,7 +47,7 @@ The ML side runs completely on your machine across three tiers:
 - Tier 1B is an optional 22 MB quantized transformer (`doubleagent ml download --tier 1b`) if you want better semantic detection and fewer false positives on normal security docs.
 - Tier 2 is an optional 346 MB local LLM judge (a fine-tuned Qwen 0.5B) that only spins up for files the faster tiers are unsure about, then unloads after a minute of idle time.
 
-Downloaded models are checked against pinned SHA-256 hashes, and nothing leaves your machine (no telemetry, no uploaded files, no findings sent anywhere). Since the whole point is scanning files that might try to exfiltrate data, a scanner that phones home with their contents would defeat the point.
+Downloaded models are checked against pinned SHA-256 hashes, and nothing leaves your machine; it doesn't collect telemetry or upload your files and findings anywhere. Since the whole point is scanning files that might try to exfiltrate data, a scanner that phones home with their contents would defeat the point.
 
 ## Using it
 
@@ -61,7 +61,7 @@ doubleagent watch E:\code                                # live monitor
 doubleagent launch -- claude                             # inspect startup files before launching an agent
 ```
 
-There's also a VS Code extension with live buffer diagnostics and quick fixes, a Windows desktop app with a tray icon, SARIF output for CI, committed baselines if you want to adopt it gradually, git hooks, and a hash-chained audit log. By default it's report-only until you turn on notifications, hooks, or quarantine and restore (which is non-destructive).
+There's also a VS Code extension with live buffer diagnostics and quick fixes, a Windows desktop app with a tray icon, SARIF output for CI, committed baselines if you want to adopt it gradually, git hooks, and a hash-chained audit log. By default it's report-only until you opt into alerts or non-destructive quarantine (plus git hooks if you want them).
 
 One detail I'm particularly happy with is that the scanner defends itself. If it can be tricked, whatever it's supposed to catch can just slip past it. It reads files through single handles to avoid TOCTOU races, sanitizes what git reports, refuses symlink escapes, and records its own actions in a hash chain.
 

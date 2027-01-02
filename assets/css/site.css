@@ -45,18 +45,19 @@ a{color:inherit}
 .v-glass[data-bg=aurora] .bgfx i:nth-child(2){transform:translateX(8vw) rotate(10deg) scaleY(1.2);width:140vmax;height:24vmax;left:-10vmax;top:22vh;background:radial-gradient(closest-side,rgb(var(--a2)),rgba(var(--a2),.3) 55%,transparent)}
 .v-glass[data-bg=aurora] .bgfx i:nth-child(3){transform:translateX(-6vw) rotate(-8deg);width:130vmax;height:28vmax;left:-20vmax;top:46vh;background:radial-gradient(closest-side,rgb(var(--a3)),rgba(var(--a3),.3) 55%,transparent)}
 .v-glass[data-bg=aurora] .bgfx i:nth-child(4){transform:translateX(8vw) rotate(10deg) scaleY(1.2);width:90vmax;height:18vmax;right:-30vmax;top:70vh;background:radial-gradient(closest-side,rgb(var(--a4)),rgba(var(--a4),.25) 55%,transparent)}
-.v-glass .mzl,.v-glass .mzt{position:absolute;inset:0;z-index:-1;pointer-events:none}
-.v-glass .mzl{background-repeat:no-repeat}
-.v-glass .mzt{border-radius:inherit;background:light-dark(rgba(255,255,255,.34),rgba(28,30,48,.32))}
-.v-glass .gl.mz{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+
+
+
+
 .v-glass .gl.refr{-webkit-backdrop-filter:none;background:light-dark(rgba(255,255,255,.34),rgba(28,30,48,.32))}
 .v-glass .w{max-width:1160px;margin:0 auto;display:grid;gap:22px}
 /* only the bar and menu blur live, as content scrolls under them. Panels show a pre-blurred copy of the aurora (frost() in site.js):
    a viewport-fixed canvas clipped to the panel. It only lines up while no ancestor is transformed, so it fades in after the reveal.
    The half-pixel clip cancels the browser rounding the clip outwards, over the border. --glass shows until then, and without JS */
-.v-glass .gl>.frost.frost{display:block;position:absolute;inset:0;z-index:-1;margin:0;padding:0;border:0;pointer-events:none;clip-path:inset(.5px round calc(var(--r) - 1px));border-radius:calc(var(--r) - 1px);box-shadow:inherit;transition:opacity .4s}
-.v-glass .frost::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inherit;transition:background-color .35s}
-.v-glass .frost canvas{position:fixed;left:0;top:0;max-width:none;display:block}
+.v-glass .gl>.frost.frost{display:block;position:absolute;inset:0;z-index:-1;margin:0;padding:0;border:0;pointer-events:none;clip-path:inset(.5px round calc(var(--r) - 1px));border-radius:calc(var(--r) - 1px);transition:opacity .4s}
+.v-glass .frost::before{content:"";position:fixed;left:0;top:0;width:var(--frost-w,100vw);height:var(--frost-h,100vh);background:var(--frost-img) 0 0/100% 100% no-repeat;pointer-events:none}
+.v-glass .frost::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 1px 0 var(--edge),inset 0 -1px 1px rgba(255,255,255,.08);transition:background-color .35s}
+
 /* until then it's out of layout too: under a transform the fixed canvas sits in the panel at full window size, adding a window's
    worth of scrollable overflow below and to the right of every panel not yet revealed. Fades in when it comes back */
 .v-glass.rv .w>:not(.done) .frost{display:none}
@@ -87,7 +88,7 @@ a{color:inherit}
 .v-glass .pills .here{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 6px;color:var(--mute);font-weight:600}
 .v-glass h2{font-size:26px;font-weight:800;margin:10px 4px 0}
 .v-glass .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
-.v-glass .card{padding:10px;display:flex;flex-direction:column}
+.v-glass .card{padding:10px;display:flex;flex-direction:column;contain:layout style}
 .v-glass .card.big{grid-column:1/-1;flex-direction:row;gap:6px}
 .v-glass .card .im{aspect-ratio:63/50;border-radius:var(--r);overflow:hidden;position:relative;box-shadow:0 -1px 0 rgba(0,0,0,.35),0 1px 0 rgba(255,255,255,.16)}
 .v-glass .card.big .im{flex:1;aspect-ratio:auto;min-height:280px}
@@ -141,6 +142,7 @@ a{color:inherit}
 .v-glass .pills .mailme:focus-visible{outline:3px solid currentColor;outline-offset:2px}
 .v-glass .card{transition:box-shadow .4s,border-color .4s}
 .v-glass .card:hover{border-color:light-dark(#fff,rgba(255,255,255,.3));box-shadow:inset 0 1px 0 light-dark(#fff,rgba(255,255,255,.35)),0 22px 44px -10px light-dark(rgba(40,50,110,.28),rgba(0,0,0,.6))}
+.v-glass .card:hover>.frost::after{box-shadow:inset 0 1px 0 light-dark(#fff,rgba(255,255,255,.35)),inset 0 -1px 1px rgba(255,255,255,.08)}
 .v-glass .card .im::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 58%,rgba(0,0,0,.32));transition:opacity .8s cubic-bezier(.2,.7,.2,1)}
 .v-glass .card:hover .im::before{opacity:.3}
 .v-glass .card .im::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;box-shadow:inset 0 2px 3px rgba(0,0,0,.5),inset 0 1px 0 rgba(0,0,0,.4),inset 0 -1px 0 rgba(255,255,255,.22),inset 0 0 24px rgba(0,0,0,.18)}
@@ -202,7 +204,7 @@ a{color:inherit}
 .v-glass .topbar.open .burger span:nth-child(3){translate:0 -6px;rotate:-45deg}
 .v-glass .menu{display:flex;flex-direction:column;gap:2px;position:absolute;left:0;right:0;top:calc(100% + 8px);padding:8px;border-radius:var(--r);visibility:hidden;opacity:0;translate:0 -10px;scale:.97;transform-origin:50% 0;transition:opacity .22s,translate .45s var(--spring),scale .45s var(--spring),visibility 0s .45s}
 .v-glass .menu{--refr-blur:6}
-.v-glass .menu.refr,.v-glass .menu .mzt{background:rgba(24,26,44,.44)}
+.v-glass .menu.refr{background:rgba(24,26,44,.44)}
 .v-glass .topbar.open .menu{visibility:visible;opacity:1;translate:0 0;scale:1;transition:opacity .22s,translate .45s var(--spring),scale .45s var(--spring)}
 .v-glass .menu a{position:relative;z-index:1;padding:13px 16px;border-radius:var(--r);font-weight:600;font-size:17px;text-decoration:none;transition:background-color .25s}
 .v-glass .menu a:hover,.v-glass .menu a:focus-visible,.v-glass .menu a[aria-current]{background-color:rgba(110,160,255,.18);outline:none}

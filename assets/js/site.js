@@ -44,13 +44,13 @@ const lowpoly=(hex,seedStr)=>{let h=1779033703;for(const c of seedStr)h=Math.imu
   let out="";const tri=(a,b,c)=>{const c_=shade([a,b,c]);out+=`<path d="M${a.map(v=>v.toFixed(1))}L${b.map(v=>v.toFixed(1))}L${c.map(v=>v.toFixed(1))}Z" fill="${c_}" stroke="${c_}" stroke-width=".8"/>`};
   for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){const a=P[y][x],b=P[y][x+1],c=P[y+1][x],d=P[y+1][x+1];if((x+y)%2){tri(a,b,d);tri(a,d,c)}else{tri(a,b,c);tri(b,d,c)}}
   return`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${W} ${H}' preserveAspectRatio='xMidYMid slice'>${out.replace(/"/g,"'")}</svg>`)}")`};
-const pic=(p,cls="")=>p.img?`<div class="${cls}"${p.vid?` data-vid="${esc(p.vid)}"`:""}><img src="${esc(p.img)}" alt="${esc(p.alt||p.t+" cover")}" loading="lazy"></div>`:`<div class="${cls} logo" style="background:${esc(p.bg)} ${esc(lowpoly(p.bg,p.t))} center/cover no-repeat"><img src="${esc(p.logo)}" alt="${esc(p.t)} logo"></div>`;
+const pic=(p,cls="")=>p.img?`<div class="${cls}"${p.vid?` data-vid="${esc(p.vid)}"`:""}><img src="${esc(p.img)}" alt="${esc(p.alt||p.t+" cover")}" loading="lazy" decoding="async"></div>`:`<div class="${cls} logo" style="background:${esc(p.bg)} ${esc(lowpoly(p.bg,p.t))} center/cover no-repeat"><img src="${esc(p.logo)}" alt="${esc(p.t)} logo" decoding="async"></div>`;
 const ICON={GitHub:"M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57l-.02-2.04c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.34-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.81 5.62-5.48 5.92.43.37.82 1.1.82 2.22l-.02 3.29c0 .31.21.69.83.57A12 12 0 0 0 12 .3",LinkedIn:"M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z","itch.io":"M3.2 3h17.6l2.2 5.6a2.75 2.75 0 0 1-5.5.2 2.75 2.75 0 0 1-5.5 0 2.75 2.75 0 0 1-5.5 0A2.75 2.75 0 0 1 1 8.6zM3 12.2a4.4 4.4 0 0 0 3-.9 4.6 4.6 0 0 0 6 0 4.6 4.6 0 0 0 6 0 4.4 4.4 0 0 0 3 .9V20a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 20zm6.5 2.6-1.2 1.2H7v1.6h1.3l1.2 1.2h5l1.2-1.2H17V16h-1.3l-1.2-1.2z"};
 const ilink=([l,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${ICON[l]?`<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="${ICON[l]}"/></svg>`:""}${esc(l)}</a>`;
 const pts=p=>p.pts?`<ul class="pts">${p.pts.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"";
 const plinks=p=>p.l.map(([l,u])=>ext(l+" ↗",u)).join("");
 
-const renderHome=()=>`<section class="gl hero"><div class="av"><img src="/img/avatar.webp" alt="Lego minifigure of Elliot at a laptop"></div><div><h1>${esc(ME.name)}</h1><p class="role">${esc(ME.role)}</p><p class="bio">${esc(ME.bio)}</p><ul class="pills">${ME.links.map(x=>`<li>${ilink(x)}</li>`).join("")}<li class="here"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.3" fill="currentColor"/></svg>${esc(ME.place)}</li></ul></div><aside class="glance" aria-label="At a glance"><p class="avail"><i aria-hidden="true"></i>Open to work</p><dl>${ME.glance.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${Array.isArray(v)?`<a href="${esc(v[1])}">${esc(v[0])}</a>`:esc(v)}</dd></div>`).join("")}</dl></aside></section>
+const renderHome=()=>`<section class="gl hero"><div class="av"><img src="/img/avatar.webp" alt="Lego minifigure of Elliot at a laptop" width="168" height="168" decoding="async" fetchpriority="high"></div><div><h1>${esc(ME.name)}</h1><p class="role">${esc(ME.role)}</p><p class="bio">${esc(ME.bio)}</p><ul class="pills">${ME.links.map(x=>`<li>${ilink(x)}</li>`).join("")}<li class="here"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.3" fill="currentColor"/></svg>${esc(ME.place)}</li></ul></div><aside class="glance" aria-label="At a glance"><p class="avail"><i aria-hidden="true"></i>Open to work</p><dl>${ME.glance.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${Array.isArray(v)?`<a href="${esc(v[1])}">${esc(v[0])}</a>`:esc(v)}</dd></div>`).join("")}</dl></aside></section>
 <div class="gl sect" id="g-projects"><h2>Projects</h2><a class="back" href="${esc(ME.links[0][1])}">More on GitHub →</a></div>
 <div class="grid">${ME.projects.map(p=>`<article class="gl card${p.feat?" big":""}">${pic(p,"im")}<div class="tx"><h3>${esc(p.t)}</h3><span class="k">${esc(p.k)} · ${esc(p.y)} · ${esc(p.s)}</span><p>${esc(p.d)}</p>${pts(p)}<div class="pl">${p.l.map(([l,u])=>ext(l,u)).join("")}</div></div></article>`).join("")}</div>
 <div class="gl panel" id="g-experience"><h2>Experience</h2>${ME.xp.map(x=>`<div class="job"><div class="when">${esc(x.y)}${x.w?`<small>${esc(x.w)}</small>`:""}</div><div><h3>${esc(x.t)}</h3><p>${esc(x.c)}</p></div><ul>${x.b.map(b=>`<li>${esc(b)}</li>`).join("")}</ul></div>`).join("")}</div>
@@ -60,34 +60,37 @@ const renderHome=()=>`<section class="gl hero"><div class="av"><img src="/img/av
 
 
 /* ---- liquid-glass edge refraction ----
-   Chromium: SVG filter straight in backdrop-filter.
-   Firefox: no SVG backdrop filters, so the bar gets a layer that paints live copies of the page and
-   background with -moz-element(), and the same SVG filter runs on that layer as an ordinary CSS filter. */
+   Chromium: GPU-accelerated SVG filter in backdrop-filter.
+   Firefox / Safari: native GPU-accelerated CSS backdrop-filter: blur() saturate() (avoids CPU software fallback). */
 const canRefract=!!(navigator.userAgentData&&navigator.userAgentData.brands.some(b=>/Chrom/.test(b.brand)))&&CSS.supports("backdrop-filter","url(#x)");
 /* Firefox on Android struggles with the glass: no refraction, live blur or pre-blurred panels there (.lite in the CSS) */
 const lite=/Android/.test(navigator.userAgent)&&/Firefox\//.test(navigator.userAgent);
-const canMozEl=!canRefract&&!lite&&CSS.supports("background-image","-moz-element(#x)");
 const svgNS="http://www.w3.org/2000/svg";
-const fxHost=document.createElementNS(svgNS,"svg");fxHost.setAttribute("width","0");fxHost.setAttribute("height","0");fxHost.setAttribute("aria-hidden","true");fxHost.style.position="absolute";document.body.appendChild(fxHost);
+let fxHost=null;
 function dispMap(W,H,r,bz){
   const c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");const im=g.createImageData(W,H),d=im.data;
-  const cx=W/2,cy=H/2,hx=W/2-r,hy=H/2-r;
-  for(let j=0;j<H;j++){const py=j+.5-cy,ay=Math.abs(py),sy=Math.sign(py);
-    for(let i=0;i<W;i++){const px=i+.5-cx,qx=Math.abs(px)-hx,qy=ay-hy;let sd,nx,ny;
-      if(qx>0&&qy>0){const L=Math.hypot(qx,qy);sd=L-r;nx=qx/L*Math.sign(px);ny=qy/L*sy}
-      else{sd=Math.max(qx,qy)-r;if(qx>qy){nx=Math.sign(px);ny=0}else{nx=0;ny=sy}}
+  const cx=W/2,cy=H/2,hx=W/2-r,hy=H/2-r,hw=(W+1)>>1,hh=(H+1)>>1;
+  for(let j=0;j<hh;j++){const py=j+.5-cy,ay=-py,qy=ay-hy,j2=H-1-j;
+    for(let i=0;i<hw;i++){const px=i+.5-cx,qx=-px-hx;let sd,nx,ny;
+      if(qx>0&&qy>0){const L=Math.hypot(qx,qy);sd=L-r;nx=-qx/L;ny=-qy/L}
+      else{sd=Math.max(qx,qy)-r;if(qx>qy){nx=-1;ny=0}else{nx=0;ny=-1}}
       const dist=-sd;let m=0;if(dist>0&&dist<bz){const t=1-dist/bz;m=t*t*(3-2*t)}
-      const k=(j*W+i)*4;d[k]=128-nx*m*127;d[k+1]=128-ny*m*127;d[k+2]=128;d[k+3]=255}}
+      const dx=nx*m*127,dy=ny*m*127,i2=W-1-i;
+      const k1=(j*W+i)*4,k2=(j*W+i2)*4,k3=(j2*W+i)*4,k4=(j2*W+i2)*4;
+      d[k1]=128-dx;d[k1+1]=128-dy;d[k1+2]=128;d[k1+3]=255;
+      d[k2]=128+dx;d[k2+1]=128-dy;d[k2+2]=128;d[k2+3]=255;
+      d[k3]=128-dx;d[k3+1]=128+dy;d[k3+2]=128;d[k3+3]=255;
+      d[k4]=128+dx;d[k4+1]=128+dy;d[k4+2]=128;d[k4+3]=255}}
   g.putImageData(im,0,0);return c.toDataURL();
 }
-let glassRO=null,glassN=0,mzOff=null,glassIO=null;
-function teardownGlass(){if(glassIO){glassIO.disconnect();glassIO=null}if(glassRO){glassRO.disconnect();glassRO=null}if(mzOff){mzOff();mzOff=null}fxHost.innerHTML=""}
+let glassRO=null,glassN=0,glassIO=null;
+function teardownGlass(){if(glassIO){glassIO.disconnect();glassIO=null}if(glassRO){glassRO.disconnect();glassRO=null}if(fxHost)fxHost.innerHTML=""}
 function buildFilter(el){
-  const mz=el._mz,tgt=mz?mz.layer:el;
-  const W=Math.round(tgt.offsetWidth),H=Math.round(tgt.offsetHeight);if(W<2||H<2)return;
+  const W=Math.round(el.offsetWidth),H=Math.round(el.offsetHeight);if(W<2||H<2)return;
   if(el._fx&&el._fx.W===W&&el._fx.H===H)return;
+  if(!fxHost){fxHost=document.createElementNS(svgNS,"svg");fxHost.setAttribute("width","0");fxHost.setAttribute("height","0");fxHost.setAttribute("aria-hidden","true");fxHost.style.position="absolute";document.body.appendChild(fxHost)}
   const cs=getComputedStyle(el);
-  const r=Math.max(0,Math.min((parseFloat(cs.borderTopLeftRadius)||0)-(mz?parseFloat(cs.borderTopWidth)||0:0),W/2,H/2));
+  const r=Math.max(0,Math.min(parseFloat(cs.borderTopLeftRadius)||0,W/2,H/2));
   const bz=Math.min(30,H/2.3,W/2.3),S=Math.round(bz*3),id="gf"+(++glassN);
   const f=document.createElementNS(svgNS,"filter");
   for(const[a,v]of Object.entries({id,x:0,y:0,width:W,height:H,filterUnits:"userSpaceOnUse","color-interpolation-filters":"sRGB"}))f.setAttribute(a,v);
@@ -96,24 +99,11 @@ function buildFilter(el){
 <feDisplacementMap in="bl" in2="map" scale="${S}" xChannelSelector="R" yChannelSelector="G" result="rgb"/>
 <feColorMatrix in="rgb" type="saturate" values="1.7"/>`;
   if(el._fx)el._fx.f.remove();fxHost.appendChild(f);el._fx={W,H,f};
-  if(mz){tgt.style.filter=`url(#${id})`;tgt.style.clipPath=`inset(0 round ${r}px)`;mz.sync()}
-  else{el.style.backdropFilter=`url(#${id})`;el.classList.add("refr")}
-}
-function mozGlass(el){
-  const layer=document.createElement("div"),tint=document.createElement("div");
-  layer.className="mzl";tint.className="mzt";el.prepend(layer,tint);el.classList.add("mz");
-  const w=document.getElementById("g-w"),bg=document.getElementById("g-bgfx");
-  layer.style.backgroundImage="-moz-element(#g-w),-moz-element(#g-bgfx)";
-  const sync=()=>{const L=layer.getBoundingClientRect(),R=w.getBoundingClientRect(),B=bg.getBoundingClientRect();
-    layer.style.backgroundPosition=`${R.left-L.left}px ${R.top-L.top}px,${B.left-L.left}px ${B.top-L.top}px`};
-  let q=0;const tick=()=>{if(!q)q=requestAnimationFrame(()=>{q=0;sync()})};
-  addEventListener("scroll",tick,{passive:true});addEventListener("resize",tick);
-  el._mz={layer,sync};sync();
-  return()=>{removeEventListener("scroll",tick);removeEventListener("resize",tick);cancelAnimationFrame(q)};
+  el.style.backdropFilter=`url(#${id})`;el.classList.add("refr");
 }
 /* ---- pre-blurred panel backgrounds ----
    Draws the static aurora at 1/8 size, then applies what backdrop-filter:blur(26px) saturate(180%) plus the panel tint would,
-   once per window size. Every panel gets a small copy, which the GPU scales up. */
+   once per window size. Exported as a single shared image texture reused across every panel. */
 function frostPixels(bg,land){
   const K=8,SIG=26/K,SAT=1.8,TINT=[20,22,38],TA=.64;
   const W=bg.clientWidth,H=bg.clientHeight,w=Math.ceil(W/K),h=Math.ceil(H/K);if(!w||!h)return null;
@@ -138,19 +128,26 @@ function frostPixels(bg,land){
     return out};
   const f=pass(pass(d,w,1,h,w),h,w,w,1);
   for(let o=0;o<d.length;o+=4){const L=.213*f[o]+.715*f[o+1]+.072*f[o+2];
-    for(let i=0;i<3;i++)d[o+i]=Math.min(255,Math.max(0,L+(f[o+i]-L)*SAT))*(1-TA)+TINT[i]*TA}
-  return{im,w,h,K};
+    for(let i=0;i<3;i++)d[o+i]=Math.min(255,Math.max(0,L+(f[o+i]-L)*SAT))*(1-TA)+TINT[i]*TA;
+    d[o+3]=255}
+  g.putImageData(im,0,0);
+  return{url:c.toDataURL("image/jpeg",.92),w:w*K,h:h*K};
 }
 function frost(vg){
   const bg=document.getElementById("g-bgfx");if(!bg||!("ResizeObserver" in window))return;
-  const cs=[...vg.querySelectorAll(".gl:not(.bar,.menu)")].map(p=>{const s=document.createElement(p.tagName==="UL"||p.tagName==="OL"?"li":"span"),c=document.createElement("canvas");
-    s.className="frost";s.setAttribute("aria-hidden","true");s.appendChild(c);p.appendChild(s);return c});
-  if(!cs.length)return;
-  const land=new Image(),draw=()=>{const px=frostPixels(bg,land);if(!px)return;
-    for(const c of cs){c.width=px.w;c.height=px.h;c.style.width=px.w*px.K+"px";c.style.height=px.h*px.K+"px";c.getContext("2d",{alpha:false}).putImageData(px.im,0,0)}};
+  const panels=[...vg.querySelectorAll(".gl:not(.bar,.menu)")];
+  if(!panels.length)return;
+  for(const p of panels){const s=document.createElement(p.tagName==="UL"||p.tagName==="OL"?"li":"span");
+    s.className="frost";s.setAttribute("aria-hidden","true");p.appendChild(s)}
+  const land=new Image();let rt=0,drawn=false;
+  const draw=()=>{const px=frostPixels(bg,land);if(!px)return;drawn=true;
+    vg.style.setProperty("--frost-img",`url("${px.url}")`);
+    vg.style.setProperty("--frost-w",px.w+"px");
+    vg.style.setProperty("--frost-h",px.h+"px")};
+  vg._frostDraw=draw;
   const le=bg.querySelector(".land"),u=le&&getComputedStyle(le).backgroundImage.match(/url\("?([^")]+)/);
   if(u){land.onload=draw;land.src=u[1]}
-  new ResizeObserver(draw).observe(bg);
+  new ResizeObserver(()=>{if(!drawn){draw();return}clearTimeout(rt);rt=setTimeout(draw,120)}).observe(bg);
 }
 function setupGlass(){
   const vg=document.querySelector(".v-glass");
@@ -207,16 +204,18 @@ function setupGlass(){
     if(t){for(const c of vg.querySelector(".w").children){reveal(c);if(c.contains(t))break} // no fade-in offset above the target, so every jump lands in the same place
       requestAnimationFrame(()=>{scrollTo({top:jumpDest(id),behavior:"instant"});setTimeout(()=>flash(id),250)})}}
   // hidden constellation: joins up while the pointer is near it
-  const cons=[...vg.querySelectorAll(".dacon")];let rs=cons.map(()=>null);
+  const cons=[...vg.querySelectorAll(".dacon")];let rs=cons.map(()=>null),cr=0,cx=0,cy=0;
   if(cons.length){addEventListener("resize",()=>{rs=cons.map(()=>null)});
-    addEventListener("pointermove",e=>{if(e.pointerType==="touch")return;cons.forEach((con,i)=>{const r=rs[i]=rs[i]||con.getBoundingClientRect();con.classList.toggle("on",r.width>0&&Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)<r.width/2+45)})},{passive:true})}
+    addEventListener("pointermove",e=>{if(e.pointerType==="touch"||innerWidth<=1379)return;cx=e.clientX;cy=e.clientY;
+      if(!cr)cr=requestAnimationFrame(()=>{cr=0;cons.forEach((con,i)=>{const r=rs[i]=rs[i]||con.getBoundingClientRect();
+        if(r.width>0)con.classList.toggle("on",Math.hypot(cx-r.left-r.width/2,cy-r.top-r.height/2)<r.width/2+45)})})},{passive:true})}
   /* ---- easter eggs ---- */
   const toast=(msg,ms=3200)=>{const t=document.createElement("div");t.className="eeg";t.setAttribute("role","status");t.textContent=msg;document.body.appendChild(t);
     requestAnimationFrame(()=>t.classList.add("on"));setTimeout(()=>{t.classList.remove("on");setTimeout(()=>t.remove(),400)},ms)};
   // konami code: flips the sky to a secret palette for 20s, or until the code is entered again
   const KC=["arrowup","arrowup","arrowdown","arrowdown","arrowleft","arrowright","arrowleft","arrowright","b","a"];let ki=0,skyT=0;
-  const secretSky=()=>{vg.classList.toggle("secret");clearTimeout(skyT);
-    if(vg.classList.contains("secret")){skyT=setTimeout(()=>{vg.classList.remove("secret");toast("Sky restored")},20000);toast("Secret sky unlocked: Gloop's night garden — enter the code again to end it early")}
+  const secretSky=()=>{vg.classList.toggle("secret");if(vg._frostDraw)vg._frostDraw();clearTimeout(skyT);
+    if(vg.classList.contains("secret")){skyT=setTimeout(()=>{vg.classList.remove("secret");if(vg._frostDraw)vg._frostDraw();toast("Sky restored")},20000);toast("Secret sky unlocked: Gloop's night garden — enter the code again to end it early")}
     else toast("Sky restored")};
   addEventListener("keydown",e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key.toLowerCase();
     ki=k===KC[ki]?ki+1:k===KC[0]?1:0;if(ki===KC.length){ki=0;secretSky()}});
@@ -258,16 +257,24 @@ function setupGlass(){
     card.addEventListener("pointerleave",()=>{hov=false;sync()});
     card.addEventListener("focusin",e=>{if(e.target.matches(":focus-visible")){foc=true;sync()}});
     card.addEventListener("focusout",()=>{foc=false;sync()})});
-  // cards: a soft highlight that follows the pointer
-  vg.querySelectorAll(".card").forEach(c=>c.addEventListener("pointermove",e=>{const r=c.getBoundingClientRect();c.style.setProperty("--mx",(e.clientX-r.left)+"px");c.style.setProperty("--my",(e.clientY-r.top)+"px")}));
+  // cards: a soft highlight that follows the pointer (cached rect + rAF to avoid per-event layout thrashing)
+  const cards=[...vg.querySelectorAll(".card")];
+  if(cards.length){const cRects=new WeakMap();let activeCard=null,pmx=0,pmy=0,pmRaf=0;
+    const clearRects=()=>{for(const c of cards)cRects.delete(c)};
+    addEventListener("scroll",clearRects,{passive:true});addEventListener("resize",clearRects);
+    cards.forEach(c=>{
+      c.addEventListener("pointerenter",e=>{if(e.pointerType!=="touch")cRects.set(c,c.getBoundingClientRect())},{passive:true});
+      c.addEventListener("pointermove",e=>{if(e.pointerType==="touch")return;activeCard=c;pmx=e.clientX;pmy=e.clientY;
+        if(!pmRaf)pmRaf=requestAnimationFrame(()=>{pmRaf=0;if(!activeCard)return;let r=cRects.get(activeCard);if(!r){r=activeCard.getBoundingClientRect();cRects.set(activeCard,r)}
+          activeCard.style.setProperty("--mx",(pmx-r.left)+"px");activeCard.style.setProperty("--my",(pmy-r.top)+"px")})},{passive:true});
+      c.addEventListener("pointerleave",()=>{if(activeCard===c)activeCard=null},{passive:true})})}
   // scroll reveal (skipped for reduced motion; content is visible without JS)
   if(!rm&&"IntersectionObserver" in window){vg.classList.add("rv");
     vg.querySelectorAll(".grid>.card").forEach((c,i)=>c.style.setProperty("--d",(i%3)*.08+"s"));
     const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){reveal(e.target);io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px",threshold:0});
     vg.querySelectorAll(".w>*").forEach(el=>io.observe(el));glassIO=io}
-  if(!canRefract&&!canMozEl)return;
+  if(!canRefract)return;
   const els=[...document.querySelectorAll(".v-glass .bar,.v-glass .menu")];let t=0;
-  if(canMozEl){const offs=els.map(mozGlass);mzOff=()=>offs.forEach(f=>f())}
   glassRO=new ResizeObserver(()=>{clearTimeout(t);t=setTimeout(()=>els.forEach(buildFilter),120)});
   els.forEach(e=>glassRO.observe(e));
 }
